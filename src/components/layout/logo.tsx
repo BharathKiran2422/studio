@@ -1,3 +1,4 @@
+
 'use client';
 
 import { cn } from "@/lib/utils";
@@ -14,7 +15,6 @@ export function Logo({ className }: { className?: string }) {
   }, []);
 
   if (!mounted) {
-    // Render a placeholder or nothing to prevent mismatch
     return <div className={cn("relative", className)} />;
   }
 
@@ -22,16 +22,13 @@ export function Logo({ className }: { className?: string }) {
   const src = isLight ? "/logo2.png" : "/logo1.png";
 
   return (
-    <div className={cn("relative", className)}>
+    <div className={cn("relative flex items-center justify-center", className)}>
        <Image 
           src={src} 
           alt="Yoloo! Logo" 
           fill 
           priority 
-          className={cn(
-            "object-contain",
-            isLight ? "p-2" : "p-4" // light logo slightly bigger by using less padding
-          )}
+          className="object-contain"
         />
     </div>
   );

@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -29,12 +30,12 @@ export function Header() {
 
   return (
     <header className={cn(
-      "fixed top-0 left-0 right-0 z-[60] transition-all duration-500",
-      isScrolled ? "py-3 bg-background/80 backdrop-blur-xl border-b" : "py-6 bg-transparent"
+      "fixed top-0 left-0 right-0 z-[60] transition-all duration-700",
+      isScrolled ? "py-4 bg-background/70 backdrop-blur-2xl border-b border-white/5" : "py-8 bg-transparent"
     )}>
       <div className="container mx-auto px-6 flex items-center justify-between">
         {/* Left: Nav Links (Desktop) */}
-        <nav className="hidden md:flex items-center gap-8 text-[10px] font-bold uppercase tracking-[0.3em] text-foreground/70">
+        <nav className="hidden md:flex items-center gap-10 text-[11px] font-bold uppercase tracking-[0.4em] text-foreground/60">
           {links.map(link => (
             <Link key={link.href} href={link.href} className="hover:text-primary transition-colors">
               {link.label}
@@ -45,16 +46,16 @@ export function Header() {
         {/* Center: Logo */}
         <div className="absolute left-1/2 -translate-x-1/2">
           <Link href="/home">
-            <Logo className="h-10 w-24 md:h-12 md:w-32" />
+            <Logo className="h-10 w-24 md:h-12 md:w-32 hover:scale-105 transition-transform" />
           </Link>
         </div>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-6">
-          <div className="hidden md:flex items-center gap-6">
+        <div className="flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-8">
+            <Link href="/home" className="text-foreground/40 hover:text-primary transition-colors"><Search size={18} /></Link>
+            <Link href="/download" className="text-foreground/40 hover:text-primary transition-colors"><Heart size={18} /></Link>
             <ThemeToggle />
-            <Link href="/home" className="text-foreground/70 hover:text-primary"><Search size={20} /></Link>
-            <Link href="/download" className="text-foreground/70 hover:text-primary"><Heart size={20} /></Link>
           </div>
           <button 
             className="md:hidden text-foreground"
@@ -77,16 +78,16 @@ export function Header() {
           >
             <div className="flex justify-between items-center mb-16">
               <Logo className="h-10 w-24" />
-              <button onClick={() => setIsMenuOpen(false)}><X size={32} /></button>
+              <button onClick={() => setIsMenuOpen(false)}><X size={32} className="text-foreground/40" /></button>
             </div>
             
-            <nav className="flex flex-col gap-8">
-              {['Home', 'Men', 'Women', 'Sneakers', 'Accessories', 'About', 'Contact'].map((item) => (
+            <nav className="flex flex-col gap-10">
+              {['Home', 'Men', 'Women', 'Sneakers', 'Accessories', 'About'].map((item) => (
                 <Link 
                   key={item} 
                   href={item === 'Home' ? '/home' : `/${item.toLowerCase()}`}
                   onClick={() => setIsMenuOpen(false)}
-                  className="text-4xl font-bold tracking-tighter uppercase hover:text-primary transition-colors"
+                  className="text-5xl font-bold tracking-tighter uppercase hover:text-primary transition-colors"
                 >
                   {item}
                 </Link>
@@ -95,7 +96,7 @@ export function Header() {
 
             <div className="mt-auto pt-12 border-t flex items-center justify-between">
               <ThemeToggle />
-              <Link href="/download" className="text-sm font-bold uppercase tracking-widest">Get the App</Link>
+              <Link href="/download" className="text-xs font-bold uppercase tracking-[0.3em] text-primary">Discovery App</Link>
             </div>
           </motion.div>
         )}
