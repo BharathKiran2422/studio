@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -24,7 +23,7 @@ export default function AccessoriesPage() {
                  <motion.h1 
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-6xl md:text-9xl font-bold tracking-tighter"
+                    className="text-6xl md:text-9xl font-bold tracking-tighter uppercase leading-[0.8]"
                  >
                     THE <br /> FINISH.
                  </motion.h1>
@@ -32,9 +31,9 @@ export default function AccessoriesPage() {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.5 }}
-                    className="text-xl md:text-2xl font-light text-white/40 max-w-sm tracking-wide"
+                    className="text-xl md:text-3xl font-light text-white/60 max-w-md tracking-tight uppercase"
                  >
-                    Essential accents for the discerning individual.
+                    Details That Complete the Look.
                  </motion.p>
               </div>
               
@@ -42,14 +41,14 @@ export default function AccessoriesPage() {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 1.5 }}
-                className="relative aspect-square w-full max-w-2xl grayscale"
+                className="relative aspect-square w-full max-w-2xl grayscale border border-white/5"
               >
                  {heroImage && (
                     <Image
                        src={heroImage.imageUrl}
-                       alt={heroImage.description}
+                       alt="Accessories Editorial"
                        fill
-                       className="object-cover"
+                       className="object-cover opacity-80"
                     />
                  )}
               </motion.div>
@@ -61,13 +60,28 @@ export default function AccessoriesPage() {
            <EditorialMarquee imageIds={campaignImages} speed={45} direction="left" />
         </section>
 
+        {/* Content Intro */}
+        <section className="py-32 container mx-auto px-4">
+             <div className="max-w-4xl space-y-12">
+                <h2 className="text-4xl md:text-7xl font-bold tracking-tighter uppercase leading-none">MODERN <br/>ESSENTIALS.</h2>
+                <p className="text-xl md:text-3xl font-light text-white/40 leading-relaxed tracking-tight">
+                    Discover accessories curated to complement every aesthetic — from minimal bags and modern essentials to statement eyewear and everyday accents.
+                </p>
+                <div className="flex flex-wrap gap-8 text-[10px] font-bold uppercase tracking-[0.4em] text-white/60">
+                    <span className="border-b border-white/20 pb-2">Statement Details</span>
+                    <span className="border-b border-white/20 pb-2">Everyday Carry</span>
+                    <span className="border-b border-white/20 pb-2">Styling Details</span>
+                </div>
+             </div>
+        </section>
+
         {/* Staggered Grid */}
         <section className="container mx-auto px-4 py-32">
            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-12">
               <motion.div 
                 whileInView={{ y: 0, opacity: 1 }}
                 initial={{ y: 100, opacity: 0 }}
-                className="relative aspect-[3/4] mt-20"
+                className="relative aspect-[3/4] mt-20 border border-white/10"
               >
                  {getImage('accessories-9') && (
                     <Image src={getImage('accessories-9')!.imageUrl} alt="Wallet" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700" />
@@ -77,20 +91,20 @@ export default function AccessoriesPage() {
               <motion.div 
                 whileInView={{ y: 0, opacity: 1 }}
                 initial={{ y: 50, opacity: 0 }}
-                className="relative aspect-[3/4]"
+                className="relative aspect-[3/4] border border-white/10"
               >
                  {getImage('accessories-10') && (
                     <Image src={getImage('accessories-10')!.imageUrl} alt="Jewelry" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700" />
                  )}
                  <div className="absolute top-0 right-0 p-8">
-                    <h3 className="text-xl font-bold tracking-widest uppercase">DETAIL 01</h3>
+                    <h3 className="text-xl font-bold tracking-widest uppercase text-white/20">DETAIL 01</h3>
                  </div>
               </motion.div>
 
               <motion.div 
                 whileInView={{ y: 0, opacity: 1 }}
                 initial={{ y: 150, opacity: 0 }}
-                className="relative aspect-[3/4] hidden md:block"
+                className="relative aspect-[3/4] hidden md:block border border-white/10"
               >
                  {getImage('accessories-13') && (
                     <Image src={getImage('accessories-13')!.imageUrl} alt="Travel Bag" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700" />
@@ -106,12 +120,13 @@ export default function AccessoriesPage() {
 
         {/* Final Statement */}
         <section className="py-60 text-center container mx-auto px-4">
-           <h2 className="text-3xl md:text-5xl font-light tracking-[0.3em] uppercase mb-16">ELEVATION THROUGH ACCESSORY.</h2>
+           <h2 className="text-4xl md:text-7xl font-bold tracking-tighter uppercase mb-16 leading-none">ELEVATION THROUGH <br /> THE ACCENT.</h2>
            <Link href="/download">
-              <button className="border border-white/20 px-16 py-6 text-sm font-bold tracking-[0.5em] hover:bg-white hover:text-black transition-all">
-                 ACCESS THE COLLECTION
+              <button className="border border-white/20 px-16 py-6 text-xs font-bold tracking-[0.5em] hover:bg-white hover:text-black transition-all uppercase">
+                 ACCESS THE CURATION
               </button>
            </Link>
+           <p className="mt-12 text-[10px] font-bold uppercase tracking-[0.3em] text-white/20">Modern Fashion, Thoughtfully Curated.</p>
         </section>
       </div>
     </PageTransitionWrapper>

@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -28,30 +27,38 @@ export default function SneakersPage() {
              {heroImage && (
               <Image
                 src={heroImage.imageUrl}
-                alt={heroImage.description}
+                alt="Sneaker Culture Hero"
                 fill
-                className="object-cover opacity-40"
+                className="object-cover opacity-30"
                 priority
               />
             )}
           </motion.div>
           
-          <div className="z-10 space-y-4">
+          <div className="z-10 space-y-6">
+             <motion.p 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              className="text-xs tracking-[0.8em] uppercase text-white/50"
+            >
+              Curated Footwear Culture
+            </motion.p>
             <motion.h1 
               initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.5 }}
-              className="text-[15vw] md:text-[10vw] font-black tracking-tighter leading-none"
+              className="text-[15vw] md:text-[10vw] font-black tracking-tighter leading-none uppercase"
             >
-              KINETIC
+              KINETIC <br /> SILHOUETTES
             </motion.h1>
             <motion.p 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1 }}
-              className="text-lg md:text-xl tracking-[0.5em] uppercase font-light"
+              className="text-lg md:text-2xl tracking-[0.2em] font-light max-w-2xl mx-auto uppercase"
             >
-              Footwear for the future
+              Discover Trending Sneakers Across Brands
             </motion.p>
           </div>
         </section>
@@ -61,11 +68,18 @@ export default function SneakersPage() {
           <EditorialMarquee imageIds={campaignImages} speed={30} direction="left" />
         </section>
 
+        {/* Content Intro */}
+        <section className="py-32 container mx-auto px-4 text-center">
+            <p className="text-2xl md:text-4xl font-light text-white/80 max-w-5xl mx-auto leading-relaxed uppercase tracking-tight">
+                Explore trending sneakers, everyday classics, and statement silhouettes from curated sneaker brands and fashion-forward collections.
+            </p>
+        </section>
+
         {/* Grid Break Section */}
         <section className="container mx-auto px-4 py-32">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-24 items-end">
              <div className="space-y-12">
-                <div className="relative aspect-square w-full grayscale hover:grayscale-0 transition-all duration-1000">
+                <div className="relative aspect-square w-full grayscale hover:grayscale-0 transition-all duration-1000 border border-white/10">
                    {getImage('sneakers-10') && (
                      <Image
                         src={getImage('sneakers-10')!.imageUrl}
@@ -75,21 +89,26 @@ export default function SneakersPage() {
                      />
                    )}
                 </div>
-                <div className="max-w-md">
-                   <h2 className="text-4xl font-bold mb-6">UNCOMPROMISING <br /> PERFORMANCE.</h2>
-                   <p className="text-white/60 leading-relaxed text-lg">
-                      Engineered for the urban athlete. Our curation features limited editions and technical silhouettes that bridge the gap between performance and high-street luxury.
+                <div className="max-w-md space-y-8">
+                   <h2 className="text-4xl md:text-6xl font-bold tracking-tighter leading-none uppercase">STREET <br/>CULTURE.</h2>
+                   <p className="text-white/60 leading-relaxed text-xl font-light">
+                      Discover sneakers beyond the algorithm. Our curation features performance silos and technical sneakers that bridge the gap between high-street and modern movement.
                    </p>
+                   <div className="flex flex-wrap gap-4 text-[10px] font-bold tracking-widest uppercase text-white/40">
+                       <span className="border px-4 py-1">Everyday Rotation</span>
+                       <span className="border px-4 py-1">Trending Drops</span>
+                       <span className="border px-4 py-1">Performance</span>
+                   </div>
                 </div>
              </div>
              
-             <div className="relative aspect-[3/4] w-full hidden md:block">
+             <div className="relative aspect-[3/4] w-full hidden md:block border border-white/10 p-2">
                  {getImage('sneakers-13') && (
                      <Image
                         src={getImage('sneakers-13')!.imageUrl}
                         alt="Sneaker Visual"
                         fill
-                        className="object-cover"
+                        className="object-cover opacity-80"
                      />
                    )}
              </div>
@@ -102,11 +121,11 @@ export default function SneakersPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-40 text-center">
-           <h2 className="text-4xl md:text-6xl font-bold tracking-tighter mb-12">STEP INTO THE VOID.</h2>
+        <section className="py-60 text-center">
+           <h2 className="text-4xl md:text-7xl font-bold tracking-tighter mb-12 uppercase leading-none">EXPLORE THE FUTURE <br /> OF FOOTWEAR.</h2>
            <Link href="/download">
-              <button className="bg-white text-black px-12 py-5 font-bold hover:bg-white/90 transition-all uppercase tracking-widest">
-                 SECURE YOUR PAIR
+              <button className="bg-white text-black px-16 py-6 font-bold hover:bg-white/90 transition-all uppercase tracking-[0.4em] text-xs">
+                 SECURE YOUR SILHOUETTE
               </button>
            </Link>
         </section>

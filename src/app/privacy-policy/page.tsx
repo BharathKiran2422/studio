@@ -8,53 +8,47 @@ import { PageTransitionWrapper } from '@/components/page-transition-wrapper';
 export default function PrivacyPolicyPage() {
     return (
         <PageTransitionWrapper>
-            <div className="bg-background text-foreground min-h-screen p-4 sm:p-6 flex flex-col items-center">
+            <div className="bg-background text-foreground min-h-screen p-4 sm:p-6 flex flex-col items-center py-40">
                 <div className="w-full max-w-4xl">
-                    <Link href="/home" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-8">
+                    <Link href="/home" className="flex items-center gap-2 text-sm text-muted-foreground hover:text-primary mb-12">
                         <ArrowLeft size={16} />
-                        <span>Back to Home</span>
+                        <span className="uppercase font-bold tracking-widest text-[10px]">Back to Discovery</span>
                     </Link>
                 </div>
-                <div className="bg-card rounded-2xl p-8 sm:p-12 w-full max-w-4xl space-y-8 border">
-                    <div>
-                        <h1 className="text-3xl font-bold mb-4 text-foreground">Privacy Policy</h1>
-                        <p className="text-muted-foreground">Your privacy is important to us. This policy explains how we collect, use, and protect your personal data.</p>
+                <div className="bg-card rounded-none p-8 sm:p-20 w-full max-w-4xl space-y-12 border shadow-2xl">
+                    <div className="space-y-4">
+                        <h1 className="text-4xl md:text-6xl font-bold text-foreground uppercase tracking-tighter">Privacy Designed for a Better Discovery Experience</h1>
+                        <p className="text-xl text-muted-foreground font-light leading-relaxed">
+                            Yoloo! values user privacy and uses browsing interactions and discovery patterns responsibly to improve personalized fashion recommendations and user experience.
+                        </p>
                     </div>
 
-                    <div className="space-y-4">
-                        <h2 className="text-2xl font-bold text-foreground">1. Information We Collect</h2>
-                        <p className="text-muted-foreground">
-                           We may collect personal information such as your name, email address, shipping address, and phone number when you create an account, place an order, or contact us. We also collect data about your browsing history on our platform to improve your experience.
+                    <div className="space-y-6">
+                        <h2 className="text-2xl font-bold text-foreground uppercase tracking-widest text-sm">1. Information We Collect</h2>
+                        <p className="text-muted-foreground leading-relaxed">
+                           We may collect personal information such as your name and email address when you contact us. We also securely track discovery patterns, aesthetic preferences, and interaction data within our app to refine the intelligent suggestions provided by our platform.
                         </p>
                     </div>
                     
-                    <div className="space-y-4">
-                        <h2 className="text-2xl font-bold text-foreground">2. How We Use Your Information</h2>
-                        <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                            <li>To process and fulfill your orders.</li>
-                            <li>To communicate with you about your account or orders.</li>
-                            <li>To personalize your shopping experience and provide style recommendations.</li>
-                            <li>To improve our website, app, and services.</li>
+                    <div className="space-y-6">
+                        <h2 className="text-2xl font-bold text-foreground uppercase tracking-widest text-sm">2. Personalized Exploration</h2>
+                        <ul className="list-none space-y-4 text-muted-foreground">
+                            <li className="flex gap-4"><div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 shrink-0"/> To personalize your fashion discovery journey.</li>
+                            <li className="flex gap-4"><div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 shrink-0"/> To communicate about new curated brand spotlights.</li>
+                            <li className="flex gap-4"><div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 shrink-0"/> To improve our intelligent style-understanding models.</li>
                         </ul>
                     </div>
 
-                    <div className="space-y-4">
-                        <h2 className="text-2xl font-bold text-foreground">3. Data Security</h2>
-                        <p className="text-muted-foreground">
-                            We implement a variety of security measures to maintain the safety of your personal information. All payment transactions are processed through a secure gateway provider and are not stored or processed on our servers.
-                        </p>
-                    </div>
-                    
-                     <div className="space-y-4">
-                        <h2 className="text-2xl font-bold text-foreground">4. Third-Party Disclosure</h2>
-                        <p className="text-muted-foreground">
-                            We do not sell, trade, or otherwise transfer your personally identifiable information to outside parties. This does not include trusted third parties who assist us in operating our platform, so long as those parties agree to keep this information confidential.
+                    <div className="space-y-6">
+                        <h2 className="text-2xl font-bold text-foreground uppercase tracking-widest text-sm">3. Brand Redirection Privacy</h2>
+                        <p className="text-muted-foreground leading-relaxed">
+                            Yoloo! is a discovery platform. When you visit a third-party brand website from our platform, their respective privacy policies apply to your actions on their site.
                         </p>
                     </div>
 
-                    <div className="pt-4">
+                    <div className="pt-12 border-t">
                         <Link href="/home">
-                            <Button variant="secondary">Go to Home</Button>
+                            <Button variant="outline" className="rounded-none px-12 uppercase font-bold tracking-widest text-[10px]">Return to Home</Button>
                         </Link>
                     </div>
                 </div>

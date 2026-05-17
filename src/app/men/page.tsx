@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -27,8 +26,8 @@ export default function MenPage() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="text-[12vw] leading-[0.9] font-bold tracking-tighter uppercase z-10 mix-blend-difference text-white md:text-black dark:text-white"
           >
-            L'Homme <br />
-            <span className="ml-[10vw]">Collection</span>
+            MODERN <br />
+            <span className="ml-[10vw]">MENSWEAR</span>
           </motion.h1>
           
           <motion.div 
@@ -40,7 +39,7 @@ export default function MenPage() {
             {heroImage && (
               <Image
                 src={heroImage.imageUrl}
-                alt={heroImage.description}
+                alt="Men's Collection Hero"
                 fill
                 className="object-cover grayscale"
                 priority
@@ -50,10 +49,21 @@ export default function MenPage() {
           </motion.div>
         </section>
 
+        {/* Campaign Introduction */}
+        <section className="py-24 container mx-auto px-4">
+            <div className="max-w-3xl">
+                <h2 className="text-sm uppercase tracking-[0.4em] text-primary mb-8 font-bold">The Curation</h2>
+                <p className="text-3xl md:text-5xl font-light leading-tight tracking-tight">
+                    Explore curated menswear collections from India’s most loved fashion brands — from elevated essentials and oversized streetwear to clean aesthetics and contemporary fits.
+                </p>
+            </div>
+        </section>
+
         {/* Cinematic Scroll 1 */}
         <section className="py-24 overflow-hidden border-y border-border/50">
-          <div className="px-4 md:px-12 mb-8">
-            <h2 className="text-sm uppercase tracking-[0.4em] text-muted-foreground">The Campaign / FW24</h2>
+          <div className="px-4 md:px-12 mb-8 flex justify-between items-end">
+            <h2 className="text-[10px] uppercase tracking-[0.4em] text-muted-foreground font-bold">Modern Style Culture / FW24</h2>
+            <span className="text-[10px] uppercase tracking-widest opacity-40 hidden md:block">Discovery in Motion</span>
           </div>
           <EditorialMarquee imageIds={campaignImages} speed={50} direction="left" />
         </section>
@@ -65,14 +75,24 @@ export default function MenPage() {
               whileInView={{ opacity: 1, y: 0 }}
               initial={{ opacity: 0, y: 100 }}
               viewport={{ once: true }}
-              className="md:col-span-5 space-y-8"
+              className="md:col-span-5 space-y-12"
             >
-              <h3 className="text-4xl md:text-6xl font-bold tracking-tight">CRAFTING MODERN <br />MASCULINITY.</h3>
-              <p className="text-lg text-muted-foreground max-w-md leading-relaxed">
-                A study in form and function. Our latest arrivals redefine the modern wardrobe through premium textiles and artisanal craftsmanship.
-              </p>
-              <Link href="/download" className="inline-block border-b-2 border-primary pb-1 font-bold tracking-widest hover:text-primary transition-colors">
-                EXPLORE NOW
+              <div className="space-y-4">
+                  <h3 className="text-4xl md:text-6xl font-bold tracking-tighter uppercase leading-none">EVERYDAY <br/>ESSENTIALS.</h3>
+                  <p className="text-xl text-muted-foreground font-light leading-relaxed">
+                    Discover styles curated for modern culture. Fashion that moves with your identity, crafted by brands that redefine contemporary menswear.
+                  </p>
+              </div>
+              
+              <div className="grid grid-cols-2 gap-4 text-[10px] font-bold uppercase tracking-[0.3em]">
+                  <span className="border-l pl-4 py-1">Minimal Fits</span>
+                  <span className="border-l pl-4 py-1">Oversized</span>
+                  <span className="border-l pl-4 py-1">Clean Aesthetic</span>
+                  <span className="border-l pl-4 py-1">Techwear</span>
+              </div>
+
+              <Link href="/download" className="inline-flex items-center gap-4 border-b-2 border-primary pb-2 font-bold tracking-widest hover:text-primary transition-colors">
+                EXPLORE LOOKS BEYOND TRENDS
               </Link>
             </motion.div>
             
@@ -90,14 +110,14 @@ export default function MenPage() {
               <motion.div 
                  whileInView={{ x: [-50, 0], opacity: [0, 1] }}
                  viewport={{ once: true }}
-                 className="absolute -bottom-12 -left-12 hidden md:block w-72 aspect-[3/4] shadow-2xl z-10"
+                 className="absolute -bottom-12 -left-12 hidden md:block w-72 aspect-[3/4] shadow-2xl z-10 border-4 border-background"
               >
                 {featureImage2 && (
                   <Image
                     src={featureImage2.imageUrl}
                     alt={featureImage2.description}
                     fill
-                    className="object-cover"
+                    className="object-cover grayscale"
                   />
                 )}
               </motion.div>
@@ -117,10 +137,11 @@ export default function MenPage() {
              initial={{ opacity: 0 }}
              className="max-w-4xl mx-auto border-t pt-20"
            >
-              <h2 className="text-5xl md:text-8xl font-bold tracking-tighter mb-12">YOLOO! MAN</h2>
+              <h2 className="text-5xl md:text-8xl font-bold tracking-tighter mb-8 uppercase">YOLOO! MAN</h2>
+              <p className="text-lg text-muted-foreground uppercase tracking-[0.3em] mb-12">Discover Men's Fashion Beyond the usual Feed</p>
               <Link href="/download">
-                 <button className="bg-foreground text-background px-12 py-5 rounded-full text-lg font-bold hover:bg-primary transition-colors duration-500">
-                    GET THE APP
+                 <button className="bg-foreground text-background px-16 py-6 rounded-none text-xs font-bold tracking-[0.4em] uppercase hover:invert transition-all duration-500">
+                    START EXPLORING
                  </button>
               </Link>
            </motion.div>

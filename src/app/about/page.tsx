@@ -1,76 +1,93 @@
-
 'use client';
 
-import { type Metadata } from 'next';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { PageTransitionWrapper } from '@/components/page-transition-wrapper';
-import { CheckCircle } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 export default function AboutPage() {
     const aboutImage = PlaceHolderImages.find(img => img.id === 'about-image');
 
-    const beliefs = [
-        "Style should be accessible and effortless.",
-        "Quality and craft are non-negotiable.",
-        "Individuality should be celebrated."
-    ];
-
     return (
         <PageTransitionWrapper>
-            <div className="bg-background">
-                <div className="container mx-auto px-4 py-8 sm:py-12">
-                    <div className="text-center max-w-3xl mx-auto">
-                         <p className="text-base font-semibold text-primary uppercase tracking-wider">Our Story</p>
-                        <h1 className="font-headline text-4xl sm:text-5xl font-extrabold mt-2 text-foreground">
-                            Where Fashion is Made Easy
-                        </h1>
-                        <p className="mt-6 text-lg sm:text-xl text-muted-foreground">
-                           Welcome to Yoloo!, where we believe that style should be a true reflection of who you are. We're more than just a retailer – we're your personal stylist on a mission to make premium fashion accessible and effortless.
-                        </p>
-                    </div>
-
-                    <div className="mt-16 max-w-5xl mx-auto">
-                        <div className="grid md:grid-cols-2 gap-12 items-center">
-                            <div className="prose prose-lg dark:prose-invert max-w-none">
-                                <h2 className="font-headline text-3xl font-bold text-foreground">Our Mission</h2>
-                                <p>
-                                    To bring you a curated selection of modern, premium fashion that empowers you to express your individuality. We handpick every item for its quality, style, and versatility, helping you discover pieces that you'll love and that will seamlessly integrate into your wardrobe.
-                                </p>
-                                 <h2 className="font-headline text-3xl font-bold text-foreground mt-8">Our Beliefs</h2>
-                                 <ul className="not-prose space-y-4">
-                                    {beliefs.map((belief, index) => (
-                                        <li key={index} className="flex items-start">
-                                            <CheckCircle className="w-6 h-6 text-primary flex-shrink-0 mr-3 mt-1" />
-                                            <span>{belief}</span>
-                                        </li>
-                                    ))}
-                                </ul>
+            <div className="bg-background min-h-screen">
+                <div className="container mx-auto px-6 py-40">
+                    <div className="grid lg:grid-cols-12 gap-20 items-center">
+                        <div className="lg:col-span-7 space-y-12">
+                            <div className="space-y-6">
+                                <motion.p 
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    className="text-primary font-bold uppercase tracking-[0.5em] text-xs"
+                                >
+                                    Platform Vision
+                                </motion.p>
+                                <motion.h1 
+                                    initial={{ opacity: 0, x: -30 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    className="text-6xl md:text-9xl font-bold tracking-tighter uppercase leading-[0.85]"
+                                >
+                                    THE FUTURE <br />
+                                    OF FASHION <br />
+                                    <span className="text-primary italic font-serif font-light">DISCOVERY.</span>
+                                </motion.h1>
                             </div>
-                            <div className="flex justify-center">
-                                {aboutImage && (
-                                    <div className="relative w-full aspect-[4/5] max-w-sm">
-                                        <Image
-                                            src={aboutImage.imageUrl}
-                                            alt={aboutImage.description}
-                                            fill
-                                            className="rounded-2xl shadow-2xl object-cover"
-                                            data-ai-hint={aboutImage.imageHint}
-                                        />
-                                    </div>
-                                )}
+
+                            <motion.div 
+                                initial={{ opacity: 0 }}
+                                animate={{ opacity: 1 }}
+                                transition={{ delay: 0.5 }}
+                                className="space-y-8"
+                            >
+                                <p className="text-2xl md:text-3xl font-light text-muted-foreground leading-snug tracking-tight">
+                                    Yoloo! is a modern fashion discovery platform built to simplify how people explore brands, styles, and fashion culture online.
+                                </p>
+                                <p className="text-lg text-muted-foreground/80 leading-relaxed max-w-2xl">
+                                    Instead of overwhelming users with repetitive feeds and crowded marketplaces, Yoloo! creates a curated experience where users can discover products from multiple fashion brands in one seamless journey. By combining intelligent recommendations and personalized exploration, we help users explore fashion that feels personal, modern, and inspiring.
+                                </p>
+                            </motion.div>
+                            
+                            <div className="grid grid-cols-2 md:grid-cols-3 gap-10 pt-12 border-t border-border/50">
+                                <div className="space-y-2">
+                                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-primary">Experience</h4>
+                                    <p className="text-sm font-medium">Curated Discovery</p>
+                                </div>
+                                <div className="space-y-2">
+                                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-primary">Technology</h4>
+                                    <p className="text-sm font-medium">AI-Powered Exploration</p>
+                                </div>
+                                <div className="space-y-2">
+                                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-primary">Curation</h4>
+                                    <p className="text-sm font-medium">Emerging Brands</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="lg:col-span-5 relative">
+                            {aboutImage && (
+                                <div className="relative aspect-[3/4] w-full border-8 border-card shadow-2xl grayscale hover:grayscale-0 transition-all duration-1000 overflow-hidden">
+                                    <Image
+                                        src={aboutImage.imageUrl}
+                                        alt="Yoloo! Vision"
+                                        fill
+                                        className="object-cover animate-slow-pan"
+                                    />
+                                </div>
+                            )}
+                            <div className="absolute -bottom-10 -left-10 bg-primary p-12 hidden md:block">
+                                <p className="text-primary-foreground text-4xl font-black uppercase tracking-tighter leading-none">
+                                    BEYOND <br /> TRADITIONAL <br /> SHOPPING.
+                                </p>
                             </div>
                         </div>
                     </div>
-                     <div className="text-center max-w-3xl mx-auto mt-24">
-                        <p className="text-lg text-muted-foreground">
-                           Join us on our journey to make fashion a source of confidence and creativity. Thank you for being a part of the Yoloo! community.
-                        </p>
+
+                    <div className="mt-60 text-center space-y-8">
+                        <h2 className="text-4xl md:text-7xl font-bold tracking-tighter uppercase">Fashion discovery should feel <br/> immersive, personal, and inspiring.</h2>
+                        <div className="w-40 h-1 bg-primary mx-auto" />
                     </div>
                 </div>
             </div>
         </PageTransitionWrapper>
     );
 }
-
-    
