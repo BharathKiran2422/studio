@@ -1,4 +1,3 @@
-
 'use client';
 
 import { Instagram, Linkedin, ArrowUpRight } from 'lucide-react';
@@ -32,11 +31,11 @@ export function Footer() {
           <div className="lg:col-span-5 space-y-10">
             <Logo className="h-10 w-28" />
             <div className="space-y-6">
-              <h3 className="text-2xl md:text-3xl font-bold tracking-tighter leading-tight max-w-sm">
-                FASHION DISCOVERY MADE PERSONAL.
+              <h3 className="text-2xl md:text-4xl font-bold tracking-tighter leading-tight max-w-sm uppercase">
+                The Future of <br /> Fashion Discovery.
               </h3>
-              <p className="text-sm text-muted-foreground font-medium leading-relaxed max-w-xs uppercase tracking-widest opacity-60">
-                Discover brands smarter, faster, and more personally. Your intelligent gateway to India's most loved labels.
+              <p className="text-sm text-muted-foreground font-medium leading-relaxed max-w-md uppercase tracking-widest opacity-60">
+                Yoloo! helps users discover curated styles, emerging brands, and personalized fashion experiences through intelligent exploration and modern visual discovery.
               </p>
             </div>
             <div className="flex gap-8 items-center">

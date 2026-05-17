@@ -26,10 +26,11 @@ export function HeroDiscovery() {
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1, ease: 'easeOut' }}
-              className="text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.85] tracking-tighter"
+              className="text-6xl md:text-8xl lg:text-9xl font-bold leading-[0.85] tracking-tighter uppercase"
             >
-              DISCOVER <br />
-              YOUR <span className="italic font-serif font-light text-muted-foreground">VIBE.</span>
+              Discover <br />
+              Fashion <br />
+              <span className="italic font-serif font-light text-muted-foreground">Beyond.</span>
             </motion.h1>
           </div>
 
@@ -37,9 +38,9 @@ export function HeroDiscovery() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
-            className="text-lg md:text-2xl font-light text-muted-foreground max-w-lg leading-relaxed"
+            className="text-lg md:text-xl font-light text-muted-foreground max-w-lg leading-relaxed"
           >
-            Shop trending styles from India’s most loved emerging brands, curated intelligently for your personal fashion language.
+            Yoloo! transforms fashion discovery into a personalized experience by helping users explore curated styles, emerging brands, and trending collections — all within one seamless platform.
           </motion.p>
 
           <motion.div 
@@ -50,12 +51,12 @@ export function HeroDiscovery() {
           >
             <Link href="/men">
               <button className="bg-primary text-primary-foreground px-10 py-5 rounded-none font-bold text-xs uppercase tracking-widest hover:invert transition-all flex items-center gap-4">
-                Explore Men <ArrowRight size={16} />
+                Explore Styles <ArrowRight size={16} />
               </button>
             </Link>
-            <Link href="/women">
+            <Link href="/download">
               <button className="border border-border px-10 py-5 rounded-none font-bold text-xs uppercase tracking-widest hover:bg-foreground hover:text-background transition-all">
-                View Women
+                Discover Brands
               </button>
             </Link>
           </motion.div>
@@ -79,9 +80,9 @@ export function HeroDiscovery() {
           )}
           {/* Ornamental Text */}
           <div className="absolute -bottom-12 -right-12 hidden lg:block">
-            <p className="text-[12rem] font-black text-foreground/5 leading-none select-none">YOLOO!</p>
+            <p className="text-[12rem] font-black text-foreground/5 leading-none select-none">DISCOVERY</p>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Background Decor */}

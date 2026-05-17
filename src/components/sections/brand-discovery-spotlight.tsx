@@ -17,12 +17,12 @@ export function BrandDiscoverySpotlight() {
     <section className="py-40 relative overflow-hidden bg-card/20">
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center text-center mb-24 space-y-6">
-          <h2 className="text-xs font-bold uppercase tracking-[0.5em] text-primary">The Curated List</h2>
+          <h2 className="text-xs font-bold uppercase tracking-[0.5em] text-primary">Brand Discovery</h2>
           <h3 className="text-6xl md:text-9xl font-bold tracking-tighter leading-none">
-            EMERGING <br /> LABELS.
+            BEYOND THE <br /> ALGORITHM.
           </h3>
           <p className="text-xl text-muted-foreground font-light max-w-2xl leading-relaxed">
-            Discover rising stars and hidden gems of the Indian fashion scene. Curated for the modern culture, delivered for you.
+            Move beyond repetitive feeds and explore curated fashion labels, rising brands, and unique collections tailored to modern fashion culture.
           </p>
         </div>
 
@@ -52,7 +52,7 @@ export function BrandDiscoverySpotlight() {
                 </div>
                 <h4 className="text-2xl font-bold tracking-tighter uppercase">{brand.name}</h4>
                 <Link href="/download" className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest mt-2 hover:text-primary transition-colors">
-                  View Collection
+                  Hidden Gems. Curated Daily.
                 </Link>
               </motion.div>
             );

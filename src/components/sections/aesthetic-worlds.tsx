@@ -18,8 +18,11 @@ export function AestheticWorlds() {
       <div className="container mx-auto px-6 mb-20">
         <div className="flex flex-col md:flex-row justify-between items-end gap-8">
           <div className="space-y-4">
-            <h2 className="text-xs font-bold uppercase tracking-[0.6em] text-primary">Explore Worlds</h2>
-            <h3 className="text-6xl md:text-8xl font-bold tracking-tighter">BEYOND THE <br /> USUAL FEED.</h3>
+            <h2 className="text-xs font-bold uppercase tracking-[0.6em] text-primary">Discover Your Aesthetic</h2>
+            <h3 className="text-6xl md:text-8xl font-bold tracking-tighter">THE AESTHETIC <br /> UNIVERSE.</h3>
+            <p className="text-xl text-muted-foreground font-light max-w-xl leading-relaxed mt-4">
+                From minimal looks to bold streetwear, Yoloo! helps you explore fashion identities through immersive style-driven discovery experiences.
+            </p>
           </div>
           <Link href="/download" className="text-sm font-bold uppercase tracking-widest border-b-2 border-primary pb-1 hover:text-primary transition-all">
             Explore All Aesthetics
@@ -51,7 +54,7 @@ export function AestheticWorlds() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60" />
                 <div className="absolute bottom-10 left-10 space-y-2">
                   <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-white/60">Discover World</p>
-                  <h4 className="text-4xl md:text-6xl font-bold text-white tracking-tighter">{world.title}</h4>
+                  <h4 className="text-4xl md:text-6xl font-bold text-white tracking-tighter uppercase">{world.title}</h4>
                 </div>
               </Link>
             </motion.div>

@@ -5,11 +5,13 @@ import { Search, Sparkles, MoveRight } from 'lucide-react';
 
 const intents = [
   "Rooftop dinner fits",
-  "Korean oversized fashion",
-  "Minimalist date night",
-  "Cyberpunk streetwear",
-  "Aesthetic vacation styles",
-  "Clean boy aesthetic"
+  "Korean Oversized",
+  "Clean Aesthetic",
+  "Darkwear",
+  "Vacation Fits",
+  "Minimal Streetwear",
+  "Date Night Looks",
+  "Cyberpunk streetwear"
 ];
 
 export function AIDiscoveryShowcase() {
@@ -21,21 +23,21 @@ export function AIDiscoveryShowcase() {
           <div className="col-span-12 lg:col-span-5 space-y-8">
             <div className="inline-flex items-center gap-3 bg-primary/10 text-primary px-5 py-2 rounded-full">
               <Sparkles size={16} />
-              <span className="text-xs font-bold uppercase tracking-widest">Intelligent Discovery</span>
+              <span className="text-xs font-bold uppercase tracking-widest">Intelligent Curation</span>
             </div>
             
             <h2 className="text-5xl md:text-7xl font-bold tracking-tighter leading-none">
               SEARCH FASHION <br />
               THE WAY YOU <br />
-              <span className="italic font-serif text-muted-foreground font-light">THINK.</span>
+              <span className="italic font-serif text-muted-foreground font-light text-6xl md:text-8xl">THINK.</span>
             </h2>
 
             <p className="text-xl text-muted-foreground font-light leading-relaxed max-w-md">
-              Our AI understands context, emotion, and aesthetics. No more scrolling through endless filters—just tell Yoloo! your vibe.
+              From “minimal streetwear” to “rooftop dinner fits,” Yoloo! helps you explore fashion through moods, aesthetics, and intent — making discovery feel natural, visual, and personal.
             </p>
 
             <button className="group flex items-center gap-4 text-sm font-bold uppercase tracking-widest text-primary">
-              Experience the App Discovery <MoveRight size={20} className="group-hover:translate-x-2 transition-transform" />
+              AI Fashion Discovery <MoveRight size={20} className="group-hover:translate-x-2 transition-transform" />
             </button>
           </div>
 
@@ -45,7 +47,7 @@ export function AIDiscoveryShowcase() {
                 <div className="flex items-center gap-4 border-b pb-6 mb-8 border-border/50">
                    <Search className="text-muted-foreground" size={24} />
                    <div className="text-2xl font-light text-foreground/40 animate-pulse">
-                     "Search your mood..."
+                     "Rooftop dinner fits..."
                    </div>
                 </div>
 
@@ -72,7 +74,7 @@ export function AIDiscoveryShowcase() {
 
                 {/* AI Overlay Badge */}
                 <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-8 py-2 text-[10px] font-bold uppercase tracking-widest -rotate-45 translate-x-[25px] translate-y-[15px]">
-                  Visual Concept
+                  UI Concept
                 </div>
             </div>
 
