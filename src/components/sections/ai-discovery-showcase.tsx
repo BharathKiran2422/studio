@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion';
 import { Search, Sparkles, MoveRight } from 'lucide-react';
+import Link from 'next/link';
 
 const intents = [
   "Rooftop dinner fits",
@@ -36,9 +37,9 @@ export function AIDiscoveryShowcase() {
               From “minimal streetwear” to “rooftop dinner fits,” Yoloo! helps you explore fashion through moods, aesthetics, and intent — making discovery feel natural, visual, and personal.
             </p>
 
-            <button className="group flex items-center gap-4 text-sm font-bold uppercase tracking-widest text-primary">
-              AI Fashion Discovery <MoveRight size={20} className="group-hover:translate-x-2 transition-transform" />
-            </button>
+            <Link href="/ai-discovery" className="group inline-flex items-center gap-4 text-sm font-bold uppercase tracking-widest text-primary">
+              Explore AI Discovery <MoveRight size={20} className="group-hover:translate-x-2 transition-transform" />
+            </Link>
           </div>
 
           <div className="col-span-12 lg:col-span-7 relative">

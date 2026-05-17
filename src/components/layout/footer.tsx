@@ -53,7 +53,7 @@ export function Footer() {
                 <li><Link href="/women" className="hover:text-primary transition-all">Women</Link></li>
                 <li><Link href="/sneakers" className="hover:text-primary transition-all">Sneakers</Link></li>
                 <li><Link href="/accessories" className="hover:text-primary transition-all">Accessories</Link></li>
-                <li><Link href="/ai-discovery" className="hover:text-primary transition-all">AI Discovery</Link></li>
+                <li><Link href="/ai-discovery" className="hover:text-primary transition-all text-primary">AI Discovery</Link></li>
               </ul>
             </div>
 
@@ -62,6 +62,7 @@ export function Footer() {
               <ul className="flex flex-col gap-5 text-xs font-bold uppercase tracking-widest">
                 <li><Link href="/about" className="hover:text-primary">Our Story</Link></li>
                 <li><Link href="/how-it-works" className="hover:text-primary">How it Works</Link></li>
+                <li><Link href="/style-journey" className="hover:text-primary">Style Journey</Link></li>
                 <li><Link href="/download" className="hover:text-primary flex items-center gap-2">App Store <ArrowUpRight size={10}/></Link></li>
                 <li><ThemeToggle /></li>
               </ul>

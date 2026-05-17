@@ -24,8 +24,8 @@ export function AestheticWorlds() {
                 From minimal looks to bold streetwear, Yoloo! helps you explore fashion identities through immersive style-driven discovery experiences.
             </p>
           </div>
-          <Link href="/download" className="text-sm font-bold uppercase tracking-widest border-b-2 border-primary pb-1 hover:text-primary transition-all">
-            Explore All Aesthetics
+          <Link href="/style-journey" className="text-sm font-bold uppercase tracking-widest border-b-2 border-primary pb-1 hover:text-primary transition-all">
+            Start Your Style Journey
           </Link>
         </div>
       </div>

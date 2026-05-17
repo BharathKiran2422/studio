@@ -7,7 +7,7 @@ import AppStoreButton from '../icons/app-store-button';
 import GooglePlayButton from '../icons/google-play-button';
 import { useTheme } from 'next-themes';
 import { useEffect, useState } from 'react';
-import { Search, Eye, Compass, ExternalLink, CheckCircle } from 'lucide-react';
+import { Search, Eye, Compass, ExternalLink, CheckCircle, MoveRight } from 'lucide-react';
 
 export function DiscoveryCta() {
   const { resolvedTheme } = useTheme();
@@ -44,7 +44,7 @@ export function DiscoveryCta() {
             </p>
 
             {/* Journey Flow */}
-            <div className="space-y-6">
+            <div className="space-y-8">
                  <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground">The Discovery Journey</p>
                  <div className="flex flex-wrap items-center gap-4 md:gap-8">
                     {steps.map((step, idx) => (
@@ -61,6 +61,9 @@ export function DiscoveryCta() {
                         </div>
                     ))}
                  </div>
+                 <Link href="/how-it-works" className="group inline-flex items-center gap-4 text-xs font-bold uppercase tracking-[0.3em] text-primary border-b border-primary pb-1">
+                    Understand the Experience <MoveRight size={16} className="group-hover:translate-x-2 transition-transform" />
+                 </Link>
             </div>
 
             <div className="flex flex-col sm:flex-row gap-6 pt-8">

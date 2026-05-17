@@ -55,9 +55,9 @@ export function HeroDiscovery() {
                 Explore Styles <ArrowRight size={16} />
               </button>
             </Link>
-            <Link href="/download">
+            <Link href="/how-it-works">
               <button className="border border-border px-10 py-5 rounded-none font-bold text-xs uppercase tracking-widest hover:bg-foreground hover:text-background transition-all">
-                Discover Brands
+                See How it Works
               </button>
             </Link>
           </motion.div>
