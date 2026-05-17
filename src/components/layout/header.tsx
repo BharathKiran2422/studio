@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -8,6 +7,7 @@ import { ThemeToggle } from '../theme-toggle';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
+import { AnnouncementBar } from './announcement-bar';
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -15,7 +15,7 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -31,9 +31,15 @@ export function Header() {
   return (
     <header className={cn(
       "fixed top-0 left-0 right-0 z-[60] transition-all duration-700",
-      isScrolled ? "py-4 bg-background/70 backdrop-blur-2xl border-b border-white/5" : "py-8 bg-transparent"
+      isScrolled ? "bg-background/70 backdrop-blur-2xl border-b border-white/5" : "bg-transparent"
     )}>
-      <div className="container mx-auto px-6 flex items-center justify-between">
+      {/* Integrated Announcement Bar */}
+      <AnnouncementBar />
+
+      <div className={cn(
+        "container mx-auto px-6 flex items-center justify-between transition-all duration-700",
+        isScrolled ? "py-4" : "py-8"
+      )}>
         {/* Left: Nav Links (Desktop) */}
         <nav className="hidden md:flex items-center gap-10 text-[11px] font-bold uppercase tracking-[0.4em] text-foreground/60">
           {links.map(link => (
