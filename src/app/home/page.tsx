@@ -1,48 +1,65 @@
-
-import { HeroSection } from '@/components/sections/hero-section';
-import { JustDoItSection } from '@/components/sections/just-do-it-section';
-import { BeliefsSection } from '@/components/sections/beliefs-section';
-import { GallerySection } from '@/components/sections/gallery-section';
-import { AppCtaSection } from '@/components/sections/app-cta-section';
-import { StorySection } from '@/components/sections/story-section';
-import { FeaturedProductsInteractive } from '@/components/sections/featured-products-interactive';
-import { ShopByCategory } from '@/components/sections/shop-by-category';
-import { InstagramSection } from '@/components/sections/instagram-section';
-import { TestimonialsSection } from '@/components/sections/testimonials-section';
-import { BrandCarousel } from '@/components/brand-carousel';
-import { ProductMarquee } from '@/components/product-marquee';
-import { trendingProducts, brandSpotlightProducts } from '@/lib/products';
+import { HeroDiscovery } from '@/components/sections/hero-discovery';
+import { AIDiscoveryShowcase } from '@/components/sections/ai-discovery-showcase';
+import { AestheticWorlds } from '@/components/sections/aesthetic-worlds';
+import { BrandDiscoverySpotlight } from '@/components/sections/brand-discovery-spotlight';
 import { PageTransitionWrapper } from '@/components/page-transition-wrapper';
-import { HighlightBanner } from '@/components/sections/highlight-banner';
+import { EditorialMarquee } from '@/components/editorial-marquee';
+import { DiscoveryCta } from '@/components/sections/discovery-cta';
+import { BrandCarousel } from '@/components/brand-carousel';
 import { ContactSection } from '@/components/sections/contact-section';
-import { ThemeBanner } from '@/components/sections/theme-banner';
-import { VisitorCounter } from '@/components/visitor-counter';
 
 export default function Home() {
   return (
     <PageTransitionWrapper>
-      <HeroSection />
+      {/* Cinematic Entry */}
+      <HeroDiscovery />
+      
+      {/* Brand Trust Strip */}
       <BrandCarousel />
-      <JustDoItSection />
-      <div className="container mx-auto px-4">
-        <ThemeBanner />
-        <ShopByCategory />
-        <HighlightBanner />
-        <FeaturedProductsInteractive />
+
+      {/* Core Discovery - AI Showcase */}
+      <AIDiscoveryShowcase />
+
+      {/* Cinematic Scroll Strip 1 */}
+      <div className="py-20 overflow-hidden bg-background">
+        <EditorialMarquee 
+          imageIds={['men-1', 'women-2', 'sneakers-3', 'accessories-4', 'men-5', 'women-6']} 
+          speed={60} 
+          direction="left" 
+        />
       </div>
-      <div className="container mx-auto px-4">
-        {/*
-        <ProductMarquee title="Trending Now" products={trendingProducts} direction="left" />
-        <ProductMarquee title="Brand Spotlight" products={brandSpotlightProducts} direction="right" />
-        */}<BeliefsSection />
+
+      {/* Aesthetic Exploration */}
+      <AestheticWorlds />
+
+      {/* Discovery Rhythm Section */}
+      <section className="py-40 bg-card/30">
+        <div className="container mx-auto px-4 text-center">
+            <h2 className="text-5xl md:text-8xl font-bold tracking-tighter mb-8 opacity-10 uppercase">Curated Fashion</h2>
+            <div className="-mt-12 md:-mt-20">
+                <p className="text-xl md:text-3xl font-light tracking-wide max-w-4xl mx-auto leading-relaxed">
+                    We believe your style has a language. We're here to translate your vibe into a personalized discovery journey.
+                </p>
+            </div>
+        </div>
+      </section>
+
+      {/* Brand Discovery Spotlight */}
+      <BrandDiscoverySpotlight />
+
+      {/* Cinematic Scroll Strip 2 */}
+      <div className="py-20 bg-background">
+        <EditorialMarquee 
+          imageIds={['sneakers-10', 'accessories-11', 'women-12', 'men-13', 'sneakers-14', 'women-15']} 
+          speed={45} 
+          direction="right" 
+        />
       </div>
-      {/*<GallerySection />*/}
-      <div className="container mx-auto px-4">
-        <InstagramSection />
-      </div>
-      <TestimonialsSection />
-      <StorySection />
-      <AppCtaSection />
+
+      {/* App Ecosystem CTA */}
+      <DiscoveryCta />
+
+      {/* Contact & Inquiry */}
       <ContactSection />
     </PageTransitionWrapper>
   );

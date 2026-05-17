@@ -4,62 +4,52 @@
 
 @layer base {
   :root {
-    --background: 0 0% 100%; /* White */
+    --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
-    --card: 240 20% 98%; /* Light Gray */
+    --card: 0 0% 98%;
     --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
-    --primary: 240 65% 27%; /* Midnight Blue #191970 */
+    --primary: 240 65% 27%; /* Yoloo! Midnight Blue */
     --primary-foreground: 0 0% 98%;
     --secondary: 240 4.8% 95.9%;
     --secondary-foreground: 240 5.9% 10%;
     --muted: 240 4.8% 95.9%;
     --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%; /* Soft Blue-Gray */
+    --accent: 240 4.8% 95.9%;
     --accent-foreground: 240 5.9% 10%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
     --border: 240 5.9% 90%;
     --input: 240 5.9% 90%;
     --ring: 240 65% 27%;
-    --radius: 0.5rem;
+    --radius: 0rem; /* Minimalist luxury corners */
 
-    --grid-color: rgba(0,0,0,0.08);
-    --gradient-color-1: hsl(200 89% 80% / 0.1);
-    --gradient-color-2: hsl(240 20% 98% / 0.1);
-    --interactive-bg-gradient-1: hsl(220 80% 95%);
-    --interactive-bg-gradient-2: hsl(240 80% 95%);
-    --image-accent-bg: hsl(240 80% 90%);
+    --grid-color: rgba(0,0,0,0.03);
   }
 
   .dark {
-    --background: 240 65% 9%; /* Midnight Blue */
+    --background: 240 65% 4%;
     --foreground: 0 0% 98%;
-    --card: 240 4% 10%;
+    --card: 240 65% 6%;
     --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
+    --popover: 240 65% 4%;
     --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%; /* White for dark theme primary actions */
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 65% 4%;
+    --secondary: 240 65% 10%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 240 3.7% 15.9%; /* Darker accent */
+    --muted: 240 65% 10%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 65% 10%;
     --accent-foreground: 0 0% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-
-    --grid-color: rgba(173, 216, 230, 0.15);
-    --gradient-color-1: hsl(262 84% 20% / 0.3);
-    --gradient-color-2: hsl(240 65% 9% / 0.3);
-    --interactive-bg-gradient-1: hsl(262 84% 12% / 0.8);
-    --interactive-bg-gradient-2: hsl(240 65% 15% / 0.8);
-    --image-accent-bg: hsl(0 0% 100% / 0.1);
+    --border: 240 65% 12%;
+    --input: 240 65% 12%;
+    --ring: 240 5% 83.9%;
+    
+    --grid-color: rgba(255,255,255,0.02);
   }
 }
 
@@ -68,55 +58,42 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-body transition-colors duration-500;
   }
-  
-  .pattern-background::before {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background-image:
-      linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
-    background-size: 40px 40px;
-    z-index: -1;
-    opacity: 0.5;
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline tracking-tighter;
   }
 }
 
 @layer utilities {
-  .sheen-effect::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -75%;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(
-      to right,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.3) 100%
-    );
-    transform: skewX(-25deg);
-    transition: left 0.75s;
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
   }
-  .group-hover\:card .sheen-effect::before {
-    left: 125%;
+  
+  .glass-nav {
+    @apply bg-background/70 backdrop-blur-xl border-b border-white/10 dark:border-white/5;
   }
 
-  .interactive-section-bg {
-     background-image: linear-gradient(135deg, var(--interactive-bg-gradient-1), var(--interactive-bg-gradient-2));
-     animation: gradient-move 15s ease-in-out infinite alternate;
+  .text-shadow-premium {
+    text-shadow: 0 2px 10px rgba(0,0,0,0.1);
   }
-  .image-accent {
-    width: 80%;
-    height: 80%;
-    background-color: var(--image-accent-bg);
-    border-radius: 9999px;
-    filter: blur(40px);
-    box-shadow: 0 10px 30px -10px hsl(var(--primary) / 0.2);
+
+  .mask-fade-out {
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
   }
+
+  .kerning-loose {
+    letter-spacing: 0.2em;
+  }
+}
+
+@keyframes slow-pan {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
+
+.animate-slow-pan {
+  animation: slow-pan 20s ease-in-out infinite alternate;
 }
