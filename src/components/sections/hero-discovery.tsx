@@ -1,5 +1,6 @@
 'use client';
 
+import React from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -40,7 +41,7 @@ export function HeroDiscovery() {
             transition={{ delay: 0.5 }}
             className="text-lg md:text-xl font-light text-muted-foreground max-w-lg leading-relaxed"
           >
-            Yoloo! transforms fashion discovery into a personalized experience by helping users explore curated styles, emerging brands, and trending collections — all within one seamless platform.
+            Yoloo! transforms fashion discovery into a personalized experience by helping users explore curated styles, emerging brands, and trending collections from multiple fashion stores — all within one seamless platform.
           </motion.p>
 
           <motion.div 
@@ -79,10 +80,10 @@ export function HeroDiscovery() {
             />
           )}
           {/* Ornamental Text */}
-          <div className="absolute -bottom-12 -right-12 hidden lg:block">
-            <p className="text-[12rem] font-black text-foreground/5 leading-none select-none">DISCOVERY</p>
+          <div className="absolute -bottom-12 -right-12 hidden lg:block text-foreground/5 select-none pointer-events-none">
+            <p className="text-[12rem] font-black leading-none">DISCOVERY</p>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Background Decor */}
