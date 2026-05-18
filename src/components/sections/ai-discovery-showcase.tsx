@@ -1,6 +1,8 @@
+'use server';
+
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Sparkles, MoveRight, Command } from 'lucide-react';
 import Link from 'next/link';
@@ -8,24 +10,74 @@ import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
 
+// Metadata mapping for category-specific search
+const CATEGORY_KEYWORDS = {
+  MEN: ['men', 'man', 'menswear', 'male', 'boys', 'gentleman', 'him'],
+  WOMEN: ['women', 'woman', 'womenswear', 'female', 'girls', 'lady', 'her'],
+  SNEAKERS: ['sneakers', 'footwear', 'shoes', 'kicks', 'boots', 'hightops', 'running shoes'],
+  ACCESSORIES: ['accessories', 'bags', 'watches', 'eyewear', 'caps', 'jewelry', 'backpack', 'wallets'],
+};
+
 const DISCOVERY_INTENTS = [
-  { label: "Rooftop Dinner Fits", images: ["women-1", "men-1", "men-2", "women-11"] },
-  { label: "Korean Oversized", images: ["men-17", "men-6", "women-4", "men-13"] },
-  { label: "Clean Aesthetic", images: ["men-6", "women-11", "men-9", "women-3"] },
-  { label: "Minimal Streetwear", images: ["men-17", "sneakers-2", "men-14", "women-2"] },
-  { label: "Vacation Fits", images: ["women-5", "men-11", "women-8", "men-10"] },
-  { label: "Date Night Looks", images: ["women-11", "men-1", "women-1", "men-12"] },
-  { label: "Darkwear", images: ["men-17", "men-16", "sneakers-7", "men-10"] },
-  { label: "Smart Casual", images: ["men-1", "women-11", "men-7", "women-7"] },
-  { label: "Everyday Essentials", images: ["men-6", "women-1", "sneakers-1", "men-3"] },
-  { label: "Minimal Luxury", images: ["women-11", "men-15", "women-13", "accessories-4"] }
+  { label: "Rooftop Dinner Fits", category: 'MIXED', keywords: ['rooftop', 'dinner', 'date'] },
+  { label: "Korean Oversized", category: 'MIXED', keywords: ['korean', 'oversized', 'k-fashion'] },
+  { label: "Clean Aesthetic", category: 'MIXED', keywords: ['clean', 'aesthetic', 'minimal'] },
+  { label: "Men Essentials", category: 'MEN', keywords: ['men essentials', 'men basic'] },
+  { label: "Women Essentials", category: 'WOMEN', keywords: ['women essentials', 'women basic'] },
+  { label: "Sneaker Culture", category: 'SNEAKERS', keywords: ['sneakers', 'footwear'] },
+  { label: "Minimal Luxury", category: 'MIXED', keywords: ['luxury', 'premium'] },
+  { label: "Darkwear", category: 'MIXED', keywords: ['dark', 'techwear', 'black'] },
+  { label: "Modern Accessories", category: 'ACCESSORIES', keywords: ['bags', 'watches', 'eyewear'] },
+  { label: "Vacation Fits", category: 'MIXED', keywords: ['vacation', 'holiday', 'beach'] }
 ];
+
+// Helper to get random images from a pool
+const getImagesFromPool = (category: string, count: number = 4) => {
+  let pool = [];
+  if (category === 'MEN') {
+    pool = PlaceHolderImages.filter(img => img.id.startsWith('men-'));
+  } else if (category === 'WOMEN') {
+    pool = PlaceHolderImages.filter(img => img.id.startsWith('women-'));
+  } else if (category === 'SNEAKERS') {
+    pool = PlaceHolderImages.filter(img => img.id.startsWith('sneakers-'));
+  } else if (category === 'ACCESSORIES') {
+    pool = PlaceHolderImages.filter(img => img.id.startsWith('accessories-'));
+  } else {
+    // Mixed pool
+    pool = PlaceHolderImages.filter(img => 
+      ['men-', 'women-', 'sneakers-', 'accessories-'].some(pref => img.id.startsWith(pref))
+    );
+  }
+  
+  // Shuffle and return requested count
+  return pool.sort(() => 0.5 - Math.random()).slice(0, count);
+};
 
 export function AIDiscoveryShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [searchTerm, setSearchTerm] = useState(DISCOVERY_INTENTS[0].label);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  // Derived category based on search term or active intent
+  const currentCategory = useMemo(() => {
+    const term = searchTerm.toLowerCase();
+    
+    if (CATEGORY_KEYWORDS.MEN.some(k => term.includes(k))) return 'MEN';
+    if (CATEGORY_KEYWORDS.WOMEN.some(k => term.includes(k))) return 'WOMEN';
+    if (CATEGORY_KEYWORDS.SNEAKERS.some(k => term.includes(k))) return 'SNEAKERS';
+    if (CATEGORY_KEYWORDS.ACCESSORIES.some(k => term.includes(k))) return 'ACCESSORIES';
+    
+    return DISCOVERY_INTENTS[activeIndex]?.category || 'MIXED';
+  }, [searchTerm, activeIndex]);
+
+  // Derived images based on category
+  const displayImages = useMemo(() => {
+    // If the search term exactly matches an intent, use its category
+    const exactIntent = DISCOVERY_INTENTS.find(i => i.label.toLowerCase() === searchTerm.toLowerCase());
+    const cat = exactIntent ? exactIntent.category : currentCategory;
+    return getImagesFromPool(cat, 4);
+  }, [currentCategory, searchTerm]);
 
   // Handle auto-rotation
   useEffect(() => {
@@ -51,21 +103,18 @@ export function AIDiscoveryShowcase() {
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setIsAutoPlaying(false);
-    setSearchTerm(e.target.value);
+    const value = e.target.value;
+    setSearchTerm(value);
     
-    // Simple mock search matching
-    const match = DISCOVERY_INTENTS.find(i => 
-      i.label.toLowerCase().includes(e.target.value.toLowerCase())
+    // Find index of intent if user types something similar
+    const matchIndex = DISCOVERY_INTENTS.findIndex(i => 
+      i.label.toLowerCase().includes(value.toLowerCase()) || 
+      i.keywords.some(k => value.toLowerCase().includes(k))
     );
-    if (match) {
-      setActiveIndex(DISCOVERY_INTENTS.indexOf(match));
+    if (matchIndex !== -1) {
+      setActiveIndex(matchIndex);
     }
   };
-
-  const activeDiscovery = DISCOVERY_INTENTS[activeIndex];
-  const displayImages = activeDiscovery.images.map(id => 
-    PlaceHolderImages.find(img => img.id === id)
-  ).filter(Boolean);
 
   return (
     <section className="py-24 md:py-40 relative bg-background overflow-hidden">
@@ -91,7 +140,7 @@ export function AIDiscoveryShowcase() {
               </h2>
 
               <p className="text-xl text-muted-foreground font-light leading-relaxed max-w-md">
-                From “minimal streetwear” to “rooftop dinner fits,” Yoloo! helps you explore fashion through moods, aesthetics, and intent — making discovery feel natural, visual, and personal.
+                Yoloo! understands your style intent. Search for moods, categories, or aesthetics to explore a curated world of fashion across multiple brands.
               </p>
             </div>
 
@@ -104,7 +153,7 @@ export function AIDiscoveryShowcase() {
                     onClick={() => handleTagClick(idx)}
                     className={cn(
                       "px-4 py-2 text-[10px] font-bold uppercase tracking-widest transition-all duration-500 border",
-                      activeIndex === idx 
+                      searchTerm.toLowerCase() === intent.label.toLowerCase() 
                         ? "bg-primary border-primary text-primary-foreground scale-105" 
                         : "bg-transparent border-border hover:border-primary/50 text-muted-foreground"
                     )}
@@ -116,7 +165,7 @@ export function AIDiscoveryShowcase() {
             </div>
 
             <Link href="/ai-discovery" className="group inline-flex items-center gap-4 text-xs font-bold uppercase tracking-[0.3em] text-primary border-b border-primary/20 pb-2 hover:border-primary transition-all">
-              Experience the Future <MoveRight size={18} className="group-hover:translate-x-2 transition-transform" />
+              Explore AI Discovery <MoveRight size={18} className="group-hover:translate-x-2 transition-transform" />
             </Link>
           </div>
 
@@ -148,94 +197,113 @@ export function AIDiscoveryShowcase() {
                   </div>
                 </div>
 
-                {/* Asymmetrical Image Composition */}
+                {/* Asymmetrical Category-Aware Image Composition */}
                 <div className="relative h-[400px] md:h-[550px] w-full mt-10">
                   <AnimatePresence mode="wait">
                     <motion.div 
-                      key={activeIndex}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.8 }}
+                      key={currentCategory + searchTerm}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.95 }}
+                      transition={{ duration: 0.6, ease: "easeOut" }}
                       className="absolute inset-0"
                     >
-                      {/* Layered Composition */}
+                      {/* Layered Composition - Visual Style shifts based on category */}
                       <div className="relative h-full w-full">
-                        {/* Main Large Visual */}
+                        
+                        {/* 1. Large Main Visual - Stays dominant */}
                         <motion.div 
-                          initial={{ scale: 1.1, opacity: 0 }}
-                          animate={{ scale: 1, opacity: 1 }}
-                          transition={{ delay: 0.2, duration: 1.2 }}
-                          className="absolute top-0 left-0 w-3/5 h-4/5 rounded-xl overflow-hidden grayscale hover:grayscale-0 transition-all duration-1000 shadow-xl"
+                          className={cn(
+                            "absolute rounded-xl overflow-hidden transition-all duration-1000 shadow-xl",
+                            currentCategory === 'SNEAKERS' 
+                              ? "top-0 left-0 w-full h-[60%] z-0" // Bold product focus
+                              : "top-0 left-0 w-3/5 h-4/5 z-0 grayscale hover:grayscale-0"
+                          )}
                         >
                           {displayImages[0] && (
                             <Image 
                               src={displayImages[0].imageUrl} 
-                              alt="Discovery Main" 
+                              alt="Discovery 1" 
                               fill 
                               className="object-cover"
+                              sizes="(max-width: 768px) 100vw, 50vw"
                             />
                           )}
                         </motion.div>
 
-                        {/* Staggered Right Visual */}
+                        {/* 2. Secondary Visual - Overlaps */}
                         <motion.div 
-                          initial={{ x: 30, opacity: 0 }}
+                          initial={{ x: 50, opacity: 0 }}
                           animate={{ x: 0, opacity: 1 }}
-                          transition={{ delay: 0.4, duration: 1.2 }}
-                          className="absolute top-1/4 right-0 w-2/5 h-3/5 rounded-xl overflow-hidden shadow-2xl border-4 border-background z-10"
+                          transition={{ delay: 0.2, duration: 0.8 }}
+                          className={cn(
+                            "absolute rounded-xl overflow-hidden shadow-2xl border-4 border-background z-10",
+                            currentCategory === 'SNEAKERS'
+                              ? "bottom-0 right-0 w-[45%] h-[45%]"
+                              : "top-1/4 right-0 w-2/5 h-3/5"
+                          )}
                         >
                           {displayImages[1] && (
                             <Image 
                               src={displayImages[1].imageUrl} 
-                              alt="Discovery Sub" 
+                              alt="Discovery 2" 
                               fill 
                               className="object-cover"
+                              sizes="(max-width: 768px) 50vw, 30vw"
                             />
                           )}
                         </motion.div>
 
-                        {/* Bottom Floating Visual */}
+                        {/* 3. Detail Visual - Bottom Floating */}
                         <motion.div 
-                          initial={{ y: 30, opacity: 0 }}
+                          initial={{ y: 50, opacity: 0 }}
                           animate={{ y: 0, opacity: 1 }}
-                          transition={{ delay: 0.6, duration: 1.2 }}
-                          className="absolute -bottom-4 left-1/4 w-1/3 h-2/5 rounded-xl overflow-hidden shadow-2xl border-4 border-background z-20 hidden md:block"
+                          transition={{ delay: 0.4, duration: 0.8 }}
+                          className={cn(
+                            "absolute rounded-xl overflow-hidden shadow-2xl border-4 border-background z-20 hidden md:block",
+                            currentCategory === 'ACCESSORIES'
+                              ? "bottom-0 left-0 w-[40%] h-[50%]" // More focus on details
+                              : "bottom-0 left-[10%] w-1/3 h-2/5"
+                          )}
                         >
                           {displayImages[2] && (
                             <Image 
                               src={displayImages[2].imageUrl} 
-                              alt="Discovery Detail" 
+                              alt="Discovery 3" 
                               fill 
-                              className="object-cover grayscale"
+                              className="object-cover"
+                              sizes="30vw"
                             />
                           )}
                         </motion.div>
 
-                        {/* Floating Metadata Tag Overlay */}
-                        <div className="absolute -bottom-8 right-12 z-30">
+                        {/* Category Indicator Tag */}
+                        <div className="absolute top-2 right-2 md:-right-8 md:top-20 z-30">
                           <motion.div 
-                            initial={{ scale: 0.8, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            key={activeIndex + 'tag'}
-                            className="bg-primary text-primary-foreground px-6 py-3 shadow-2xl"
+                            layoutId="categoryTag"
+                            className="bg-primary text-primary-foreground px-4 py-2 shadow-2xl flex items-center gap-2"
                           >
-                            <p className="text-[10px] font-bold uppercase tracking-[0.3em]">{activeDiscovery.label}</p>
+                            <Sparkles size={12} />
+                            <p className="text-[10px] font-bold uppercase tracking-[0.2em]">{currentCategory}</p>
                           </motion.div>
                         </div>
+
                       </div>
                     </motion.div>
                   </AnimatePresence>
                 </div>
 
-                {/* Concept Indicator */}
-                <div className="absolute top-4 right-4 flex items-center gap-2 opacity-40">
-                  <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
-                  <span className="text-[8px] font-bold uppercase tracking-widest">Active Simulation</span>
+                {/* Simulation Meta Info */}
+                <div className="mt-12 flex justify-between items-center opacity-40">
+                   <div className="flex items-center gap-2">
+                      <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
+                      <span className="text-[8px] font-bold uppercase tracking-widest">Active Style Curation</span>
+                   </div>
+                   <span className="text-[8px] font-bold uppercase tracking-widest">Results: {displayImages.length} Matches</span>
                 </div>
               </motion.div>
 
-              {/* Decorative Background Elements */}
+              {/* Decorative Blur Orbs */}
               <div className="absolute -top-20 -right-20 w-80 h-80 bg-primary/5 blur-[120px] rounded-full -z-10" />
               <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-primary/10 blur-[120px] rounded-full -z-10" />
             </div>
