@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Heart, Sparkles, Plus, Command } from 'lucide-react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { PageTransitionWrapper } from '@/components/page-transition-wrapper';
 import { cn } from '@/lib/utils';
@@ -49,7 +50,7 @@ export default function FeedPage() {
     else if (category === 'WOMEN') pool = PlaceHolderImages.filter(img => img.id.startsWith('women-'));
     else if (category === 'SNEAKERS') pool = PlaceHolderImages.filter(img => img.id.startsWith('sneakers-'));
     else if (category === 'ACCESSORIES') pool = PlaceHolderImages.filter(img => img.id.startsWith('accessories-'));
-    else pool = PlaceHolderImages.filter(img => ['men-', 'women-', 'sneakers-', 'accessories-'].some(p => img.id.startsWith(pref(p))));
+    else pool = PlaceHolderImages.filter(img => ['men-', 'women-', 'sneakers-', 'accessories-'].some(p => img.id.startsWith(p)));
 
     // Fallback if pool is too small
     if (pool.length < 8) {
@@ -58,8 +59,6 @@ export default function FeedPage() {
 
     return pool.sort(() => 0.5 - Math.random());
   }, [searchTerm, activeIntent]);
-
-  function pref(p: string) { return p; } // dummy helper
 
   const handleIntentClick = (label: string) => {
     setActiveIntent(label);
