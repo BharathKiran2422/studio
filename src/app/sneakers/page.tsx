@@ -15,9 +15,9 @@ export default function SneakersPage() {
 
   return (
     <PageTransitionWrapper>
-      <div className="bg-background text-foreground selection:bg-primary/20 min-h-screen">
+      <div className="bg-background text-foreground selection:bg-primary/20 min-h-screen transition-colors duration-500">
         {/* Tech-Editorial Hero */}
-        <section className="relative h-[85vh] flex flex-col items-center justify-center text-center px-4 overflow-hidden">
+        <section className="relative h-[85vh] flex flex-col items-center justify-center text-center px-4 overflow-hidden pt-20">
           <motion.div 
             initial={{ scale: 1.05, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
@@ -29,15 +29,16 @@ export default function SneakersPage() {
                 src={heroImage.imageUrl}
                 alt="Sneaker Culture Hero"
                 fill
-                className="object-cover grayscale opacity-40 dark:opacity-30"
+                className="object-cover grayscale opacity-60 dark:opacity-50 contrast-[1.15] brightness-[1.05]"
                 priority
               />
             )}
-            {/* Adaptive Gradient Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-b from-background via-background/60 to-background" />
+            {/* Refined Cinematic Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-background/10 to-background" />
+            <div className="absolute inset-0 bg-black/5 dark:bg-black/20" />
           </motion.div>
           
-          <div className="z-10 space-y-6">
+          <div className="z-10 space-y-6 max-w-6xl mx-auto">
              <motion.p 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
@@ -53,7 +54,7 @@ export default function SneakersPage() {
               className="text-[12vw] md:text-[9vw] font-bold tracking-tighter leading-none uppercase"
             >
               KINETIC <br /> 
-              <span className="italic font-serif font-light text-muted-foreground/60">SILHOUETTES</span>
+              <span className="italic font-serif font-light text-muted-foreground/80">SILHOUETTES</span>
             </motion.h1>
             <motion.p 
               initial={{ opacity: 0 }}
@@ -68,7 +69,7 @@ export default function SneakersPage() {
 
         {/* Infinite Scroll Band */}
         <section className="py-12 bg-card/10 border-y border-border/50">
-          <div className="px-6 mb-8 flex justify-between items-center">
+          <div className="container mx-auto px-6 mb-8 flex justify-between items-center">
              <span className="text-[10px] font-bold uppercase tracking-widest opacity-40">Velocity Edition</span>
              <span className="text-[10px] font-bold uppercase tracking-widest opacity-40">FW24 Collections</span>
           </div>
