@@ -17,7 +17,7 @@ export function Header() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -29,46 +29,46 @@ export function Header() {
   ];
 
   return (
-    <header className={cn(
-      "fixed top-0 left-0 right-0 z-[60] transition-all duration-700",
-      isScrolled ? "bg-background/70 backdrop-blur-2xl border-b border-white/5" : "bg-transparent"
-    )}>
-      {/* Integrated Announcement Bar */}
+    <header className="fixed top-0 left-0 right-0 z-[60]">
       <AnnouncementBar />
-
+      
       <div className={cn(
-        "container mx-auto px-6 flex items-center justify-between transition-all duration-700",
-        isScrolled ? "py-4" : "py-8"
+        "w-full transition-all duration-500",
+        isScrolled 
+          ? "bg-background/80 backdrop-blur-xl border-b border-border/50 py-3" 
+          : "bg-transparent py-6"
       )}>
-        {/* Left: Nav Links (Desktop) */}
-        <nav className="hidden md:flex items-center gap-10 text-[11px] font-bold uppercase tracking-[0.4em] text-foreground/60">
-          {links.map(link => (
-            <Link key={link.href} href={link.href} className="hover:text-primary transition-colors">
-              {link.label}
+        <div className="container mx-auto px-6 flex items-center justify-between">
+          {/* Left: Nav Links (Desktop) */}
+          <nav className="hidden md:flex items-center gap-8 text-[10px] font-bold uppercase tracking-[0.4em] text-foreground/60">
+            {links.map(link => (
+              <Link key={link.href} href={link.href} className="hover:text-primary transition-colors">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* Center: Logo */}
+          <div className="absolute left-1/2 -translate-x-1/2">
+            <Link href="/home">
+              <Logo className="h-8 w-20 md:h-10 md:w-28 hover:scale-105 transition-transform" />
             </Link>
-          ))}
-        </nav>
-
-        {/* Center: Logo */}
-        <div className="absolute left-1/2 -translate-x-1/2">
-          <Link href="/home">
-            <Logo className="h-10 w-24 md:h-12 md:w-32 hover:scale-105 transition-transform" />
-          </Link>
-        </div>
-
-        {/* Right: Actions */}
-        <div className="flex items-center gap-8">
-          <div className="hidden md:flex items-center gap-8">
-            <Link href="/home" className="text-foreground/40 hover:text-primary transition-colors"><Search size={18} /></Link>
-            <Link href="/download" className="text-foreground/40 hover:text-primary transition-colors"><Heart size={18} /></Link>
-            <ThemeToggle />
           </div>
-          <button 
-            className="md:hidden text-foreground"
-            onClick={() => setIsMenuOpen(true)}
-          >
-            <Menu size={24} />
-          </button>
+
+          {/* Right: Actions */}
+          <div className="flex items-center gap-6">
+            <div className="hidden md:flex items-center gap-6">
+              <Link href="/home" className="text-foreground/40 hover:text-primary transition-colors"><Search size={16} /></Link>
+              <Link href="/download" className="text-foreground/40 hover:text-primary transition-colors"><Heart size={16} /></Link>
+              <ThemeToggle />
+            </div>
+            <button 
+              className="md:hidden text-foreground p-2"
+              onClick={() => setIsMenuOpen(true)}
+            >
+              <Menu size={20} />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -79,30 +79,40 @@ export function Header() {
             initial={{ opacity: 0, x: '100%' }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
-            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed inset-0 z-[70] bg-background flex flex-col p-8"
+            transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+            className="fixed inset-0 z-[100] bg-background flex flex-col p-8"
           >
-            <div className="flex justify-between items-center mb-16">
-              <Logo className="h-10 w-24" />
-              <button onClick={() => setIsMenuOpen(false)}><X size={32} className="text-foreground/40" /></button>
+            <div className="flex justify-between items-center mb-20">
+              <Logo className="h-8 w-24" />
+              <button 
+                onClick={() => setIsMenuOpen(false)}
+                className="p-2 text-foreground/40 hover:text-foreground transition-colors"
+              >
+                <X size={28} />
+              </button>
             </div>
             
-            <nav className="flex flex-col gap-10">
+            <nav className="flex flex-col gap-8">
               {['Home', 'Men', 'Women', 'Sneakers', 'Accessories', 'About'].map((item) => (
                 <Link 
                   key={item} 
                   href={item === 'Home' ? '/home' : `/${item.toLowerCase()}`}
                   onClick={() => setIsMenuOpen(false)}
-                  className="text-5xl font-bold tracking-tighter uppercase hover:text-primary transition-colors"
+                  className="text-4xl font-bold tracking-tighter uppercase hover:text-primary transition-colors"
                 >
                   {item}
                 </Link>
               ))}
             </nav>
 
-            <div className="mt-auto pt-12 border-t flex items-center justify-between">
-              <ThemeToggle />
-              <Link href="/download" className="text-xs font-bold uppercase tracking-[0.3em] text-primary">Discovery App</Link>
+            <div className="mt-auto pt-10 border-t flex flex-col gap-6">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">Appearance</span>
+                <ThemeToggle />
+              </div>
+              <Link href="/download" className="text-center bg-primary text-primary-foreground py-4 text-[10px] font-bold uppercase tracking-widest">
+                Download Discovery App
+              </Link>
             </div>
           </motion.div>
         )}

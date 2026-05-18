@@ -11,11 +11,10 @@ export function AppContent({ children }: { children: React.ReactNode }) {
   const isComingSoonPage = pathname === '/' || pathname === '/comingsoon';
 
   if (isComingSoonPage) {
-    // Special layout for coming soon page: header includes announcement bar
     return (
       <div className="flex min-h-screen flex-col">
         <Header />
-        <main className="flex-1 flex flex-col pt-24 md:pt-32">{children}</main>
+        <main className="flex-1 flex flex-col pt-16 md:pt-20">{children}</main>
         <Toaster />
       </div>
     );
@@ -24,7 +23,9 @@ export function AppContent({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col pattern-background">
       <Header />
-      <main className="flex-1 pt-24 md:pt-32">{children}</main>
+      <main className="flex-1 pt-24 md:pt-28">
+        {children}
+      </main>
       <Footer />
       <Toaster />
       <WhatsAppFab phoneNumber="8297297197" />
