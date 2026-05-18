@@ -1,5 +1,3 @@
-'use server';
-
 'use client';
 
 import { useState, useEffect, useRef, useMemo } from 'react';
@@ -31,7 +29,7 @@ const DISCOVERY_INTENTS = [
   { label: "Vacation Fits", category: 'MIXED', keywords: ['vacation', 'holiday', 'beach'] }
 ];
 
-// Helper to get random images from a pool
+// Helper to get random images from a pool based on category
 const getImagesFromPool = (category: string, count: number = 4) => {
   let pool = [];
   if (category === 'MEN') {
@@ -73,7 +71,6 @@ export function AIDiscoveryShowcase() {
 
   // Derived images based on category
   const displayImages = useMemo(() => {
-    // If the search term exactly matches an intent, use its category
     const exactIntent = DISCOVERY_INTENTS.find(i => i.label.toLowerCase() === searchTerm.toLowerCase());
     const cat = exactIntent ? exactIntent.category : currentCategory;
     return getImagesFromPool(cat, 4);
@@ -197,7 +194,6 @@ export function AIDiscoveryShowcase() {
                   </div>
                 </div>
 
-                {/* Asymmetrical Category-Aware Image Composition */}
                 <div className="relative h-[400px] md:h-[550px] w-full mt-10">
                   <AnimatePresence mode="wait">
                     <motion.div 
@@ -208,15 +204,12 @@ export function AIDiscoveryShowcase() {
                       transition={{ duration: 0.6, ease: "easeOut" }}
                       className="absolute inset-0"
                     >
-                      {/* Layered Composition - Visual Style shifts based on category */}
                       <div className="relative h-full w-full">
-                        
-                        {/* 1. Large Main Visual - Stays dominant */}
                         <motion.div 
                           className={cn(
                             "absolute rounded-xl overflow-hidden transition-all duration-1000 shadow-xl",
                             currentCategory === 'SNEAKERS' 
-                              ? "top-0 left-0 w-full h-[60%] z-0" // Bold product focus
+                              ? "top-0 left-0 w-full h-[60%] z-0" 
                               : "top-0 left-0 w-3/5 h-4/5 z-0 grayscale hover:grayscale-0"
                           )}
                         >
@@ -231,7 +224,6 @@ export function AIDiscoveryShowcase() {
                           )}
                         </motion.div>
 
-                        {/* 2. Secondary Visual - Overlaps */}
                         <motion.div 
                           initial={{ x: 50, opacity: 0 }}
                           animate={{ x: 0, opacity: 1 }}
@@ -254,7 +246,6 @@ export function AIDiscoveryShowcase() {
                           )}
                         </motion.div>
 
-                        {/* 3. Detail Visual - Bottom Floating */}
                         <motion.div 
                           initial={{ y: 50, opacity: 0 }}
                           animate={{ y: 0, opacity: 1 }}
@@ -262,7 +253,7 @@ export function AIDiscoveryShowcase() {
                           className={cn(
                             "absolute rounded-xl overflow-hidden shadow-2xl border-4 border-background z-20 hidden md:block",
                             currentCategory === 'ACCESSORIES'
-                              ? "bottom-0 left-0 w-[40%] h-[50%]" // More focus on details
+                              ? "bottom-0 left-0 w-[40%] h-[50%]" 
                               : "bottom-0 left-[10%] w-1/3 h-2/5"
                           )}
                         >
@@ -277,7 +268,6 @@ export function AIDiscoveryShowcase() {
                           )}
                         </motion.div>
 
-                        {/* Category Indicator Tag */}
                         <div className="absolute top-2 right-2 md:-right-8 md:top-20 z-30">
                           <motion.div 
                             layoutId="categoryTag"
@@ -287,13 +277,11 @@ export function AIDiscoveryShowcase() {
                             <p className="text-[10px] font-bold uppercase tracking-[0.2em]">{currentCategory}</p>
                           </motion.div>
                         </div>
-
                       </div>
                     </motion.div>
                   </AnimatePresence>
                 </div>
 
-                {/* Simulation Meta Info */}
                 <div className="mt-12 flex justify-between items-center opacity-40">
                    <div className="flex items-center gap-2">
                       <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
@@ -303,7 +291,6 @@ export function AIDiscoveryShowcase() {
                 </div>
               </motion.div>
 
-              {/* Decorative Blur Orbs */}
               <div className="absolute -top-20 -right-20 w-80 h-80 bg-primary/5 blur-[120px] rounded-full -z-10" />
               <div className="absolute -bottom-20 -left-20 w-80 h-80 bg-primary/10 blur-[120px] rounded-full -z-10" />
             </div>
