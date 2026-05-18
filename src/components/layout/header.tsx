@@ -58,8 +58,12 @@ export function Header() {
           {/* Right: Actions */}
           <div className="flex items-center gap-6">
             <div className="hidden md:flex items-center gap-6">
-              <Link href="/home" className="text-foreground/40 hover:text-primary transition-colors"><Search size={16} /></Link>
-              <Link href="/download" className="text-foreground/40 hover:text-primary transition-colors"><Heart size={16} /></Link>
+              <Link href="/feed" className="text-foreground/40 hover:text-primary transition-colors" title="Search Feed">
+                <Search size={16} />
+              </Link>
+              <Link href="/feed" className="text-foreground/40 hover:text-primary transition-colors" title="My Journey">
+                <Heart size={16} />
+              </Link>
               <ThemeToggle />
             </div>
             <button 
@@ -93,7 +97,7 @@ export function Header() {
             </div>
             
             <nav className="flex flex-col gap-8">
-              {['Home', 'Men', 'Women', 'Sneakers', 'Accessories', 'About'].map((item) => (
+              {['Home', 'Men', 'Women', 'Sneakers', 'Accessories', 'Feed'].map((item) => (
                 <Link 
                   key={item} 
                   href={item === 'Home' ? '/home' : `/${item.toLowerCase()}`}
