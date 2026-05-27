@@ -4,12 +4,12 @@ import { useState, useEffect, useCallback, useMemo } from 'react';
 import { getAdminMessages, deleteAdminMessage, toggleAdminMessageStatus, verifyAdminPassword } from '@/app/actions';
 import type { Message } from '@/lib/message-store';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useToast } from '@/hooks/use-toast';
 import { formatDistanceToNow } from 'date-fns';
-import { Trash2, CheckCircle, Mail, RefreshCw, ArrowLeft, Inbox, MessageSquare, User, Building, Eye, EyeOff, Search, Sparkles } from 'lucide-react';
+import { Trash2, CheckCircle, Mail, RefreshCw, ArrowLeft, Inbox, MessageSquare, User, Eye, EyeOff, Sparkles } from 'lucide-react';
 import { PageTransitionWrapper } from '@/components/page-transition-wrapper';
 import { cn } from '@/lib/utils';
 import { Logo } from '@/components/layout/logo';
@@ -192,23 +192,25 @@ export default function AdminPage() {
 
   return (
     <PageTransitionWrapper>
-      <div className="min-h-screen bg-background pt-24 pb-20">
+      <div className="min-h-screen bg-background pt-32 pb-20 md:pt-40">
         <div className="container mx-auto px-6 max-w-7xl">
           
           {/* Admin Header */}
-          <div className="flex flex-col md:flex-row justify-between items-end gap-8 mb-12">
-            <div className="space-y-4">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-12">
+            <div className="space-y-4 w-full">
                <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-1.5">
                   <Sparkles size={12} />
                   <span className="text-[10px] font-bold uppercase tracking-widest">Platform Console</span>
                </div>
-               <h1 className="text-5xl md:text-7xl font-bold tracking-tighter uppercase leading-none">COMMUNICATION <br /> <span className="text-muted-foreground/40 italic font-serif font-light">LOGS.</span></h1>
+               <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold tracking-tighter uppercase leading-none break-words">
+                 COMMUNICATION <br className="hidden sm:block" /> <span className="text-muted-foreground/40 italic font-serif font-light">LOGS.</span>
+               </h1>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4 w-full md:w-auto overflow-x-auto pb-2 md:pb-0">
                <button 
                   onClick={handleRefresh} 
                   disabled={isRefreshing}
-                  className="p-4 border border-border/50 hover:border-primary transition-all text-muted-foreground hover:text-primary"
+                  className="p-4 border border-border/50 hover:border-primary transition-all text-muted-foreground hover:text-primary shrink-0"
                >
                   <RefreshCw size={18} className={cn(isRefreshing && "animate-spin")} />
                </button>
@@ -217,14 +219,14 @@ export default function AdminPage() {
                     sessionStorage.removeItem('isAdminAuthenticated');
                     setIsAuthenticated(false);
                   }}
-                  className="px-8 py-4 border border-border/50 font-bold text-[10px] uppercase tracking-widest hover:bg-foreground hover:text-background transition-all"
+                  className="px-6 md:px-8 py-4 border border-border/50 font-bold text-[10px] uppercase tracking-widest hover:bg-foreground hover:text-background transition-all shrink-0 whitespace-nowrap"
                >
                   Terminate Session
                </button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-px bg-border/30 border border-border/30 overflow-hidden shadow-2xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-px bg-border/30 border border-border/30 overflow-hidden shadow-2xl rounded-sm">
             
             {/* Sidebar: Message List */}
             <div className={cn(
@@ -232,11 +234,11 @@ export default function AdminPage() {
               selectedMessage && "hidden lg:flex"
             )}>
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex-1 flex flex-col overflow-hidden">
-                <div className="p-4 border-b border-border/30 bg-card/10 shrink-0">
-                  <TabsList className="w-full h-12 rounded-none bg-transparent gap-4">
-                    <TabsTrigger value="all" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent uppercase text-[10px] font-bold tracking-widest">All</TabsTrigger>
-                    <TabsTrigger value="unread" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent uppercase text-[10px] font-bold tracking-widest">Unread</TabsTrigger>
-                    <TabsTrigger value="read" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent uppercase text-[10px] font-bold tracking-widest">Read</TabsTrigger>
+                <div className="p-4 border-b border-border/30 bg-card/10 shrink-0 overflow-x-auto">
+                  <TabsList className="w-full h-12 rounded-none bg-transparent gap-2 md:gap-4">
+                    <TabsTrigger value="all" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent uppercase text-[9px] md:text-[10px] font-bold tracking-widest">All</TabsTrigger>
+                    <TabsTrigger value="unread" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent uppercase text-[9px] md:text-[10px] font-bold tracking-widest">Unread</TabsTrigger>
+                    <TabsTrigger value="read" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent uppercase text-[9px] md:text-[10px] font-bold tracking-widest">Read</TabsTrigger>
                   </TabsList>
                 </div>
 
@@ -262,21 +264,21 @@ export default function AdminPage() {
                           {!msg.isRead && (
                             <span className="absolute left-0 top-0 bottom-0 w-1 bg-primary group-hover:w-2 transition-all"></span>
                           )}
-                          <div className="flex justify-between items-start mb-2">
-                            <div className="flex items-center gap-3">
-                               <p className={cn("font-bold uppercase tracking-tighter text-lg", !msg.isRead ? "text-foreground" : "text-muted-foreground")}>{msg.name}</p>
+                          <div className="flex justify-between items-start mb-2 gap-4">
+                            <div className="flex items-center gap-3 min-w-0">
+                               <p className={cn("font-bold uppercase tracking-tighter text-base md:text-lg truncate", !msg.isRead ? "text-foreground" : "text-muted-foreground")}>{msg.name}</p>
                                {msg.userType && (
-                                  <Badge variant="outline" className="rounded-none text-[8px] uppercase tracking-widest font-bold border-muted-foreground/20 px-2">
+                                  <Badge variant="outline" className="rounded-none text-[8px] uppercase tracking-widest font-bold border-muted-foreground/20 px-2 shrink-0">
                                      {msg.userType}
                                   </Badge>
                                )}
                             </div>
-                            <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40">
+                            <span className="text-[8px] md:text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40 shrink-0">
                               {msg.createdAt ? formatDistanceToNow(toDate(msg.createdAt), { addSuffix: true }) : 'now'}
                             </span>
                           </div>
-                          <p className="text-xs text-muted-foreground/60 truncate uppercase tracking-widest">{msg.email}</p>
-                          <p className="text-sm text-muted-foreground mt-4 line-clamp-1 font-light italic leading-relaxed">"{msg.message}"</p>
+                          <p className="text-[10px] md:text-xs text-muted-foreground/60 truncate uppercase tracking-widest">{msg.email}</p>
+                          <p className="text-xs md:text-sm text-muted-foreground mt-4 line-clamp-2 font-light italic leading-relaxed">"{msg.message}"</p>
                         </button>
                       ))}
                     </div>
@@ -300,20 +302,20 @@ export default function AdminPage() {
                     className="flex flex-col h-full overflow-hidden"
                   >
                     {/* Detail Header */}
-                    <div className="p-8 md:p-12 border-b border-border/30 bg-background/50 shrink-0">
-                        <div className="flex items-center gap-6 mb-8">
-                            <button className="lg:hidden p-3 border border-border/50" onClick={() => setSelectedMessage(null)}>
+                    <div className="p-6 md:p-12 border-b border-border/30 bg-background/50 shrink-0">
+                        <div className="flex items-start md:items-center gap-4 md:gap-6 mb-4 md:mb-8">
+                            <button className="lg:hidden p-3 border border-border/50 hover:bg-card shrink-0" onClick={() => setSelectedMessage(null)}>
                                 <ArrowLeft size={16} />
                             </button>
-                            <div className="flex-1 space-y-1">
-                                <h2 className="text-3xl md:text-5xl font-bold tracking-tighter uppercase">{selectedMessage.name}</h2>
-                                <div className="flex flex-wrap gap-4 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
-                                   <span className="flex items-center gap-2"><Mail size={10}/> {selectedMessage.email}</span>
-                                   {selectedMessage.mobileNumber && <span className="flex items-center gap-2"><User size={10}/> {selectedMessage.mobileNumber}</span>}
-                                   <span className="flex items-center gap-2 italic">{formatDistanceToNow(toDate(selectedMessage.createdAt), { addSuffix: true })}</span>
+                            <div className="flex-1 space-y-2 md:space-y-1 min-w-0">
+                                <h2 className="text-2xl md:text-5xl font-bold tracking-tighter uppercase break-words">{selectedMessage.name}</h2>
+                                <div className="flex flex-wrap gap-x-4 gap-y-2 text-[8px] md:text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
+                                   <span className="flex items-center gap-2 truncate"><Mail size={10} className="shrink-0"/> {selectedMessage.email}</span>
+                                   {selectedMessage.mobileNumber && <span className="flex items-center gap-2 truncate"><User size={10} className="shrink-0"/> {selectedMessage.mobileNumber}</span>}
+                                   <span className="flex items-center gap-2 italic shrink-0">{formatDistanceToNow(toDate(selectedMessage.createdAt), { addSuffix: true })}</span>
                                 </div>
                             </div>
-                            <div className="hidden md:flex gap-4">
+                            <div className="hidden md:flex gap-4 shrink-0">
                                <button 
                                   onClick={() => handleToggleStatus(selectedMessage.id)}
                                   className="p-4 border border-border/50 hover:border-primary hover:text-primary transition-all"
@@ -333,37 +335,37 @@ export default function AdminPage() {
                     </div>
 
                     {/* Message Body */}
-                    <div className="flex-1 p-8 md:p-12 overflow-y-auto custom-scrollbar bg-background/30">
-                        <div className="max-w-3xl space-y-8">
-                            <p className="text-[10px] font-bold uppercase tracking-[0.5em] text-primary">Message Payload</p>
-                            <p className="text-xl md:text-2xl font-light text-foreground leading-relaxed tracking-tight whitespace-pre-wrap italic">
+                    <div className="flex-1 p-6 md:p-12 overflow-y-auto custom-scrollbar bg-background/30">
+                        <div className="max-w-3xl space-y-6 md:space-y-8">
+                            <p className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.5em] text-primary">Message Payload</p>
+                            <p className="text-lg md:text-2xl font-light text-foreground leading-relaxed tracking-tight whitespace-pre-wrap italic">
                               "{selectedMessage.message}"
                             </p>
                         </div>
                     </div>
 
                     {/* Mobile Actions Footer */}
-                    <div className="md:hidden p-6 border-t border-border/30 bg-background flex gap-4 shrink-0">
+                    <div className="md:hidden p-4 border-t border-border/30 bg-background flex gap-3 shrink-0">
                         <button 
                           onClick={() => handleToggleStatus(selectedMessage.id)}
-                          className="flex-1 py-4 border border-border/50 font-bold text-[10px] uppercase tracking-widest"
+                          className="flex-1 py-4 border border-border/50 font-bold text-[9px] uppercase tracking-widest"
                         >
                           {selectedMessage.isRead ? 'Mark Unread' : 'Mark Read'}
                         </button>
                         <button 
                           onClick={() => handleDelete(selectedMessage.id)}
-                          className="flex-1 py-4 border border-border/50 font-bold text-[10px] uppercase tracking-widest text-destructive"
+                          className="flex-1 py-4 border border-border/50 font-bold text-[9px] uppercase tracking-widest text-destructive"
                         >
                           Delete
                         </button>
                     </div>
                   </motion.div>
                 ) : (
-                  <div className="text-center space-y-6 opacity-20 group">
+                  <div className="text-center space-y-6 opacity-20 group p-6">
                     <MessageSquare size={60} className="mx-auto transition-transform group-hover:scale-110 duration-700" />
                     <div className="space-y-2">
                        <p className="text-[10px] font-bold uppercase tracking-[0.6em]">Awaiting Selection</p>
-                       <p className="text-xs uppercase tracking-widest font-light">Select a log entry to view full payload</p>
+                       <p className="text-[10px] uppercase tracking-widest font-light">Select a log entry to view full payload</p>
                     </div>
                   </div>
                 )}

@@ -14,16 +14,16 @@ export function AppContent({ children }: { children: React.ReactNode }) {
     return (
       <div className="flex min-h-screen flex-col">
         <Header />
-        <main className="flex-1 flex flex-col pt-16 md:pt-20">{children}</main>
+        <main className="flex-1 flex flex-col pt-24 md:pt-20">{children}</main>
         <Toaster />
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen flex-col pattern-background">
+    <div className="flex min-h-screen flex-col pattern-background overflow-x-hidden">
       <Header />
-      <main className="flex-1 pt-24 md:pt-28">
+      <main className="flex-1 pt-28 md:pt-32">
         {children}
       </main>
       <Footer />
