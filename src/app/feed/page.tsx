@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
@@ -34,7 +33,7 @@ export default function FeedPage() {
   const [activeIntent, setActiveIntent] = useState('Mixed Discovery');
   const [rotatingIndex, setRotatingIndex] = useState(0);
 
-  // Auto-rotate metadata (words) only
+  // Auto-rotate metadata (words) only every 3.5 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       setRotatingIndex((prev) => (prev + 1) % FEED_INTENTS.length);
@@ -72,15 +71,15 @@ export default function FeedPage() {
 
   return (
     <PageTransitionWrapper>
-      <div className="bg-background min-h-screen pt-32 pb-20 overflow-x-hidden">
+      <div className="bg-background min-h-screen pt-32 md:pt-40 pb-20 overflow-x-hidden">
         <div className="container mx-auto px-6">
           
           {/* Editorial Header */}
-          <div className="flex flex-col items-center text-center mb-16 md:mb-20 space-y-6 md:space-y-8">
+          <div className="flex flex-col items-center text-center mb-20 md:mb-32 space-y-8">
             <motion.div 
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-3 bg-primary/10 text-primary px-4 md:px-6 py-2 rounded-full"
+              className="inline-flex items-center gap-3 bg-primary/10 text-primary px-5 py-2.5 rounded-full"
             >
               <Sparkles size={14} className="animate-pulse" />
               <span className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.3em]">
@@ -111,7 +110,7 @@ export default function FeedPage() {
             {/* Premium Search Bar */}
             <div className="w-full max-w-3xl relative mt-8 md:mt-12 px-0 md:px-4">
                <div className="relative group">
-                  <div className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors">
+                  <div className="absolute left-5 md:left-6 top-1/2 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors">
                     <Search size={18} className="md:w-5 md:h-5" />
                   </div>
                   <input 
@@ -119,18 +118,18 @@ export default function FeedPage() {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder={`Try "${FEED_INTENTS[rotatingIndex].label}"...`}
-                    className="w-full bg-card/50 backdrop-blur-xl border-2 border-border/50 focus:border-primary/50 h-16 md:h-20 pl-16 pr-8 rounded-xl md:rounded-2xl text-lg md:text-xl font-light outline-none transition-all"
+                    className="w-full bg-card/50 backdrop-blur-xl border-2 border-border/50 focus:border-primary/50 h-16 md:h-20 pl-14 md:pl-16 pr-8 rounded-xl md:rounded-2xl text-lg md:text-xl font-light outline-none transition-all"
                   />
                </div>
 
                {/* Discovery Intent Chips */}
-               <div className="flex flex-wrap justify-center gap-2 mt-6 md:mt-8">
+               <div className="flex flex-wrap justify-center gap-3 mt-8 md:mt-10">
                   {FEED_INTENTS.map((intent, idx) => (
                     <button
                       key={intent.label}
                       onClick={() => handleIntentClick(intent.label)}
                       className={cn(
-                        "px-4 md:px-6 py-2 md:py-3 text-[8px] md:text-[10px] font-bold uppercase tracking-widest transition-all duration-700 border rounded-full",
+                        "px-5 md:px-6 py-2.5 md:py-3 text-[9px] md:text-[10px] font-bold uppercase tracking-widest transition-all duration-700 border rounded-full",
                         activeIntent === intent.label && !searchTerm
                           ? "bg-primary border-primary text-primary-foreground shadow-xl scale-105" 
                           : "bg-card/50 border-border/50 hover:border-primary/30 text-muted-foreground",
@@ -144,8 +143,8 @@ export default function FeedPage() {
             </div>
           </div>
 
-          {/* Editorial Masonry Wall - Optimized for Asymmetrical Mobile Layout */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-8 auto-rows-[160px] sm:auto-rows-[250px] md:auto-rows-[400px]">
+          {/* Editorial Masonry Wall - Scaled for mobile breathing room */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8 auto-rows-[220px] sm:auto-rows-[300px] md:auto-rows-[450px]">
             <AnimatePresence mode="popLayout">
               {filteredImages.map((img, idx) => (
                 <motion.div
@@ -160,8 +159,8 @@ export default function FeedPage() {
                     ease: [0.16, 1, 0.3, 1] 
                   }}
                   className={cn(
-                    "relative group overflow-hidden bg-muted border border-border/50 rounded-sm",
-                    // Dynamic spans for asymmetrical rhythm on both mobile and desktop
+                    "relative group overflow-hidden bg-muted border border-border/50 rounded-sm shadow-sm hover:shadow-xl transition-shadow duration-500",
+                    // Maintain asymmetrical rhythm on both mobile and desktop
                     idx % 7 === 0 ? "col-span-2 row-span-2" : "",
                     idx % 5 === 0 && idx % 7 !== 0 ? "row-span-2" : "",
                     idx % 11 === 0 ? "md:col-span-2" : ""
@@ -184,7 +183,7 @@ export default function FeedPage() {
                       <h3 className="text-xs md:text-sm font-bold text-white uppercase tracking-wider">{img.id.split('-')[0]} Editorial</h3>
                     </div>
                     <div className="flex gap-2">
-                       <button className="p-2 md:p-3 bg-white/10 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-white transition-all">
+                       <button className="p-2.5 md:p-3 bg-white/10 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-white transition-all">
                           <Heart size={14} />
                        </button>
                     </div>
@@ -194,8 +193,8 @@ export default function FeedPage() {
             </AnimatePresence>
           </div>
 
-          {/* End of Feed Statement - Scrolling terminates here */}
-          <div className="mt-24 md:mt-40 pt-24 md:pt-40 border-t border-border/30 text-center space-y-8 md:space-y-12">
+          {/* End of Feed Statement - Scrolling terminates here (approx 2.5 viewports) */}
+          <div className="mt-32 md:mt-60 pt-24 md:pt-40 border-t border-border/30 text-center space-y-10 md:space-y-16">
              <p className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.6em] text-muted-foreground/30">End of Discovery Wall</p>
              <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold tracking-tighter uppercase max-w-4xl mx-auto leading-tight md:leading-[0.85]">
                 EXPLORE INFINITE <br />
