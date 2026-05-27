@@ -45,6 +45,9 @@ export default function AboutPage() {
                                 <p className="text-lg text-muted-foreground/80 leading-relaxed max-w-2xl">
                                     Instead of overwhelming users with repetitive feeds and crowded marketplaces, Yoloo! creates a curated experience where users can discover products from multiple fashion brands in one seamless journey. By combining intelligent recommendations and personalized exploration, we help users explore fashion that feels personal, modern, and inspiring.
                                 </p>
+                                <p className="text-lg font-bold text-primary uppercase tracking-widest border-l-4 border-primary pl-6">
+                                    Find it here. Buy directly from the brand.
+                                </p>
                             </motion.div>
                             
                             <div className="grid grid-cols-2 md:grid-cols-3 gap-10 pt-12 border-t border-border/50">

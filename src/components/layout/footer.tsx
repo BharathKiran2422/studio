@@ -39,8 +39,8 @@ export function Footer() {
               </p>
             </div>
             <div className="flex gap-8 items-center">
-              <Link href="https://www.instagram.com/yoloo_lifestyle" className="text-foreground/40 hover:text-primary transition-colors"><Instagram size={20}/></Link>
-              <Link href="https://www.linkedin.com/company/yoloo-lifestyle" className="text-foreground/40 hover:text-primary transition-colors"><Linkedin size={20}/></Link>
+              <Link href="https://www.instagram.com/yoloo_lifestyle" className="text-foreground/40 hover:text-primary transition-colors" target="_blank"><Instagram size={20}/></Link>
+              <Link href="https://www.linkedin.com/company/yoloo-lifestyle" className="text-foreground/40 hover:text-primary transition-colors" target="_blank"><Linkedin size={20}/></Link>
             </div>
           </div>
 
@@ -49,11 +49,10 @@ export function Footer() {
             <div className="space-y-8">
               <h4 className="text-[10px] font-bold uppercase tracking-[0.5em] text-primary">Discover</h4>
               <ul className="flex flex-col gap-5 text-xs font-bold uppercase tracking-widest">
-                <li><Link href="/men" className="hover:text-primary transition-all">Men</Link></li>
-                <li><Link href="/women" className="hover:text-primary transition-all">Women</Link></li>
-                <li><Link href="/sneakers" className="hover:text-primary transition-all">Sneakers</Link></li>
-                <li><Link href="/accessories" className="hover:text-primary transition-all">Accessories</Link></li>
-                <li><Link href="/ai-discovery" className="hover:text-primary transition-all text-primary">AI Discovery</Link></li>
+                <li><Link href="/feed" className="hover:text-primary transition-all">Explore Styles</Link></li>
+                <li><Link href="/ai-discovery" className="hover:text-primary transition-all">AI Discovery</Link></li>
+                <li><Link href="/style-journey" className="hover:text-primary transition-all">Style Journey</Link></li>
+                <li><Link href="/how-it-works" className="hover:text-primary transition-all">How it Works</Link></li>
               </ul>
             </div>
 
@@ -61,10 +60,10 @@ export function Footer() {
               <h4 className="text-[10px] font-bold uppercase tracking-[0.5em] text-primary">Style Worlds</h4>
               <ul className="flex flex-col gap-5 text-xs font-bold uppercase tracking-widest">
                 <li><Link href="/about" className="hover:text-primary">Our Story</Link></li>
-                <li><Link href="/how-it-works" className="hover:text-primary">How it Works</Link></li>
-                <li><Link href="/style-journey" className="hover:text-primary">Style Journey</Link></li>
+                <li><Link href="/men" className="hover:text-primary">Men</Link></li>
+                <li><Link href="/women" className="hover:text-primary">Women</Link></li>
+                <li><Link href="/sneakers" className="hover:text-primary">Sneakers</Link></li>
                 <li><Link href="/download" className="hover:text-primary flex items-center gap-2">App Store <ArrowUpRight size={10}/></Link></li>
-                <li><ThemeToggle /></li>
               </ul>
             </div>
 
@@ -73,8 +72,7 @@ export function Footer() {
               <ul className="flex flex-col gap-5 text-xs font-bold uppercase tracking-widest text-muted-foreground/60">
                 <li><Link href="/privacy-policy" className="hover:text-primary">Privacy Policy</Link></li>
                 <li><Link href="/terms" className="hover:text-primary">Terms & Conditions</Link></li>
-                <li><Link href="/shipping" className="hover:text-primary">Shipping Info</Link></li>
-                <li><Link href="/return-and-exchange-policy" className="hover:text-primary">Returns Policy</Link></li>
+                <li><ThemeToggle /></li>
               </ul>
             </div>
           </div>

@@ -43,6 +43,10 @@ export function DiscoveryCta() {
               Designed for users who want smarter discovery, premium fashion exploration, and a more immersive way to experience style online.
             </p>
 
+            <div className="space-y-6">
+                <p className="text-lg font-bold text-primary uppercase tracking-[0.2em]">Find it here. Buy directly from the brand.</p>
+            </div>
+
             {/* Journey Flow */}
             <div className="space-y-8">
                  <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-muted-foreground">The Discovery Journey</p>

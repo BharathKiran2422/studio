@@ -78,7 +78,7 @@ export default function HowItWorksPage() {
             <div className="mt-60 bg-card border p-12 md:p-24 text-center space-y-10">
                 <h2 className="text-4xl md:text-7xl font-bold tracking-tighter uppercase">Ready to explore?</h2>
                 <p className="text-xl text-muted-foreground uppercase tracking-widest font-bold opacity-40">Your Style Discovery Journey Starts Here</p>
-                <Link href="/home">
+                <Link href="/feed">
                     <button className="bg-primary text-primary-foreground px-16 py-6 font-bold text-xs uppercase tracking-[0.5em] hover:invert transition-all">
                         START DISCOVERY
                     </button>

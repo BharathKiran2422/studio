@@ -50,7 +50,7 @@ export function HeroDiscovery() {
             transition={{ delay: 0.8 }}
             className="flex flex-wrap gap-6"
           >
-            <Link href="/men">
+            <Link href="/feed">
               <button className="bg-primary text-primary-foreground px-10 py-5 rounded-none font-bold text-xs uppercase tracking-widest hover:invert transition-all flex items-center gap-4">
                 Explore Styles <ArrowRight size={16} />
               </button>
