@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useCallback, useMemo } from 'react';
@@ -193,8 +192,8 @@ export default function AdminPage() {
 
   return (
     <PageTransitionWrapper>
-      <div className="min-h-screen bg-background pt-24 pb-20">
-        <div className="container mx-auto px-4 md:px-6 max-w-7xl">
+      <div className="min-h-screen bg-background pt-32 pb-20 md:pt-40">
+        <div className="container mx-auto px-6 max-w-7xl">
           
           {/* Admin Header */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
@@ -203,7 +202,7 @@ export default function AdminPage() {
                   <Sparkles size={12} />
                   <span className="text-[10px] font-bold uppercase tracking-widest">Platform Console</span>
                </div>
-               <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold tracking-tighter uppercase leading-none break-words max-w-full overflow-hidden">
+               <h1 className="text-3xl md:text-5xl lg:text-7xl font-bold tracking-tighter uppercase leading-none">
                   COMMUNICATION <br /> <span className="text-muted-foreground/40 italic font-serif font-light">LOGS.</span>
                </h1>
             </div>
@@ -236,10 +235,10 @@ export default function AdminPage() {
             )}>
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex-1 flex flex-col overflow-hidden">
                 <div className="p-4 border-b border-border/30 bg-card/10 shrink-0">
-                  <TabsList className="w-full h-10 md:h-12 rounded-none bg-transparent gap-2 md:gap-4">
-                    <TabsTrigger value="all" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent uppercase text-[9px] md:text-[10px] font-bold tracking-widest">All</TabsTrigger>
-                    <TabsTrigger value="unread" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent uppercase text-[9px] md:text-[10px] font-bold tracking-widest">Unread</TabsTrigger>
-                    <TabsTrigger value="read" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent uppercase text-[9px] md:text-[10px] font-bold tracking-widest">Read</TabsTrigger>
+                  <TabsList className="w-full h-12 rounded-none bg-transparent gap-4">
+                    <TabsTrigger value="all" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent uppercase text-[10px] font-bold tracking-widest">All</TabsTrigger>
+                    <TabsTrigger value="unread" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent uppercase text-[10px] font-bold tracking-widest">Unread</TabsTrigger>
+                    <TabsTrigger value="read" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent uppercase text-[10px] font-bold tracking-widest">Read</TabsTrigger>
                   </TabsList>
                 </div>
 
@@ -258,7 +257,7 @@ export default function AdminPage() {
                           key={msg.id}
                           onClick={() => setSelectedMessage(msg)}
                           className={cn(
-                            "w-full text-left p-5 md:p-6 hover:bg-card/50 transition-all duration-500 relative group",
+                            "w-full text-left p-6 hover:bg-card/50 transition-all duration-500 relative group",
                             selectedMessage?.id === msg.id && "bg-card/80",
                           )}
                         >
@@ -266,20 +265,20 @@ export default function AdminPage() {
                             <span className="absolute left-0 top-0 bottom-0 w-1 bg-primary group-hover:w-2 transition-all"></span>
                           )}
                           <div className="flex justify-between items-start mb-2 gap-2">
-                            <div className="flex flex-wrap items-center gap-2">
-                               <p className={cn("font-bold uppercase tracking-tighter text-base md:text-lg truncate max-w-[150px]", !msg.isRead ? "text-foreground" : "text-muted-foreground")}>{msg.name}</p>
+                            <div className="flex items-center gap-2">
+                               <p className={cn("font-bold uppercase tracking-tighter text-lg truncate max-w-[150px]", !msg.isRead ? "text-foreground" : "text-muted-foreground")}>{msg.name}</p>
                                {msg.userType && (
-                                  <Badge variant="outline" className="rounded-none text-[7px] md:text-[8px] uppercase tracking-widest font-bold border-muted-foreground/20 px-1.5 md:px-2">
+                                  <Badge variant="outline" className="rounded-none text-[8px] uppercase tracking-widest font-bold border-muted-foreground/20">
                                      {msg.userType}
                                   </Badge>
                                )}
                             </div>
-                            <span className="text-[8px] md:text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40 whitespace-nowrap shrink-0 mt-1">
+                            <span className="text-[9px] font-bold uppercase tracking-widest text-muted-foreground/40 whitespace-nowrap shrink-0 mt-1">
                               {msg.createdAt ? formatDistanceToNow(toDate(msg.createdAt), { addSuffix: true }) : 'now'}
                             </span>
                           </div>
-                          <p className="text-[10px] md:text-xs text-muted-foreground/60 truncate uppercase tracking-widest">{msg.email}</p>
-                          <p className="text-xs md:text-sm text-muted-foreground mt-4 line-clamp-1 font-light italic leading-relaxed">"{msg.message}"</p>
+                          <p className="text-[10px] text-muted-foreground/60 truncate uppercase tracking-widest">{msg.email}</p>
+                          <p className="text-sm text-muted-foreground mt-4 line-clamp-1 font-light italic leading-relaxed">"{msg.message}"</p>
                         </button>
                       ))}
                     </div>
@@ -303,16 +302,16 @@ export default function AdminPage() {
                     className="flex flex-col h-full overflow-hidden"
                   >
                     {/* Detail Header */}
-                    <div className="p-6 md:p-12 border-b border-border/30 bg-background/50 shrink-0">
+                    <div className="p-12 border-b border-border/30 bg-background/50 shrink-0">
                         <div className="flex flex-col md:flex-row items-start md:items-center gap-6">
                             <div className="flex items-center gap-4 w-full md:w-auto">
                               <button className="lg:hidden p-3 border border-border/50 shrink-0" onClick={() => setSelectedMessage(null)}>
                                   <ArrowLeft size={16} />
                               </button>
-                              <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tighter uppercase truncate">{selectedMessage.name}</h2>
+                              <h2 className="text-3xl md:text-5xl font-bold tracking-tighter uppercase truncate">{selectedMessage.name}</h2>
                             </div>
                             <div className="flex-1 space-y-1">
-                                <div className="flex flex-wrap gap-x-6 gap-y-2 text-[9px] md:text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
+                                <div className="flex flex-wrap gap-x-6 gap-y-2 text-[10px] font-bold uppercase tracking-widest text-muted-foreground/60">
                                    <span className="flex items-center gap-2"><Mail size={10}/> {selectedMessage.email}</span>
                                    {selectedMessage.mobileNumber && <span className="flex items-center gap-2"><User size={10}/> {selectedMessage.mobileNumber}</span>}
                                    <span className="flex items-center gap-2 italic">{formatDistanceToNow(toDate(selectedMessage.createdAt), { addSuffix: true })}</span>
@@ -338,10 +337,10 @@ export default function AdminPage() {
                     </div>
 
                     {/* Message Body */}
-                    <div className="flex-1 p-6 md:p-12 overflow-y-auto custom-scrollbar bg-background/30">
-                        <div className="max-w-3xl space-y-6 md:space-y-8">
-                            <p className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.5em] text-primary">Message Payload</p>
-                            <p className="text-lg sm:text-xl md:text-2xl font-light text-foreground leading-relaxed tracking-tight whitespace-pre-wrap italic">
+                    <div className="flex-1 p-12 overflow-y-auto custom-scrollbar bg-background/30">
+                        <div className="max-w-3xl space-y-8">
+                            <p className="text-[10px] font-bold uppercase tracking-[0.5em] text-primary">Message Payload</p>
+                            <p className="text-xl md:text-2xl font-light text-foreground leading-relaxed tracking-tight whitespace-pre-wrap italic">
                               "{selectedMessage.message}"
                             </p>
                         </div>
@@ -351,20 +350,20 @@ export default function AdminPage() {
                     <div className="md:hidden p-4 border-t border-border/30 bg-background flex gap-3 shrink-0">
                         <button 
                           onClick={() => handleToggleStatus(selectedMessage.id)}
-                          className="flex-1 py-4 border border-border/50 font-bold text-[9px] uppercase tracking-widest"
+                          className="flex-1 py-4 border border-border/50 font-bold text-[10px] uppercase tracking-widest"
                         >
                           {selectedMessage.isRead ? 'Mark Unread' : 'Mark Read'}
                         </button>
                         <button 
                           onClick={() => handleDelete(selectedMessage.id)}
-                          className="flex-1 py-4 border border-border/50 font-bold text-[9px] uppercase tracking-widest text-destructive"
+                          className="flex-1 py-4 border border-border/50 font-bold text-[10px] uppercase tracking-widest text-destructive"
                         >
                           Delete
                         </button>
                     </div>
                   </motion.div>
                 ) : (
-                  <div className="text-center space-y-6 opacity-20 group px-6">
+                  <div className="text-center space-y-6 opacity-20 group">
                     <MessageSquare size={60} className="mx-auto transition-transform group-hover:scale-110 duration-700" />
                     <div className="space-y-2">
                        <p className="text-[10px] font-bold uppercase tracking-[0.6em]">Awaiting Selection</p>

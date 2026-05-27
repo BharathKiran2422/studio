@@ -71,7 +71,7 @@ export default function FeedPage() {
 
   return (
     <PageTransitionWrapper>
-      <div className="bg-background min-h-screen pt-32 md:pt-40 pb-20 overflow-x-hidden">
+      <div className="bg-background min-h-screen pt-32 pb-20 md:pt-48 overflow-x-hidden">
         <div className="container mx-auto px-6">
           
           {/* Editorial Header */}
@@ -82,7 +82,7 @@ export default function FeedPage() {
               className="inline-flex items-center gap-3 bg-primary/10 text-primary px-5 py-2.5 rounded-full"
             >
               <Sparkles size={14} className="animate-pulse" />
-              <span className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.3em]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em]">
                 Discovering: {' '}
                 <AnimatePresence mode="wait">
                   <motion.span
@@ -101,35 +101,35 @@ export default function FeedPage() {
             <motion.h1 
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
-              className="text-4xl sm:text-6xl md:text-[8vw] font-bold tracking-tighter leading-tight md:leading-none uppercase"
+              className="text-4xl md:text-8xl lg:text-[8vw] font-bold tracking-tighter leading-tight md:leading-none uppercase"
             >
               DISCOVERY <br className="hidden sm:block" /> 
               <span className="italic font-serif font-light text-muted-foreground/40">WALL.</span>
             </motion.h1>
 
             {/* Premium Search Bar */}
-            <div className="w-full max-w-3xl relative mt-8 md:mt-12 px-0 md:px-4">
+            <div className="w-full max-w-3xl relative mt-8 md:mt-12">
                <div className="relative group">
-                  <div className="absolute left-5 md:left-6 top-1/2 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors">
-                    <Search size={18} className="md:w-5 md:h-5" />
+                  <div className="absolute left-6 top-1/2 -translate-y-1/2 text-muted-foreground group-focus-within:text-primary transition-colors">
+                    <Search size={20} />
                   </div>
                   <input 
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder={`Try "${FEED_INTENTS[rotatingIndex].label}"...`}
-                    className="w-full bg-card/50 backdrop-blur-xl border-2 border-border/50 focus:border-primary/50 h-16 md:h-20 pl-14 md:pl-16 pr-8 rounded-xl md:rounded-2xl text-lg md:text-xl font-light outline-none transition-all"
+                    className="w-full bg-card/50 backdrop-blur-xl border-2 border-border/50 focus:border-primary/50 h-16 md:h-20 pl-16 pr-8 rounded-2xl text-lg md:text-xl font-light outline-none transition-all"
                   />
                </div>
 
                {/* Discovery Intent Chips */}
-               <div className="flex flex-wrap justify-center gap-3 mt-8 md:mt-10">
+               <div className="flex flex-wrap justify-center gap-3 mt-10">
                   {FEED_INTENTS.map((intent, idx) => (
                     <button
                       key={intent.label}
                       onClick={() => handleIntentClick(intent.label)}
                       className={cn(
-                        "px-5 md:px-6 py-2.5 md:py-3 text-[9px] md:text-[10px] font-bold uppercase tracking-widest transition-all duration-700 border rounded-full",
+                        "px-6 py-3 text-[10px] font-bold uppercase tracking-widest transition-all duration-700 border rounded-full",
                         activeIntent === intent.label && !searchTerm
                           ? "bg-primary border-primary text-primary-foreground shadow-xl scale-105" 
                           : "bg-card/50 border-border/50 hover:border-primary/30 text-muted-foreground",
@@ -143,8 +143,8 @@ export default function FeedPage() {
             </div>
           </div>
 
-          {/* Editorial Masonry Wall - Scaled for mobile breathing room */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8 auto-rows-[220px] sm:auto-rows-[300px] md:auto-rows-[450px]">
+          {/* Editorial Masonry Wall */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8 auto-rows-[220px] md:auto-rows-[450px]">
             <AnimatePresence mode="popLayout">
               {filteredImages.map((img, idx) => (
                 <motion.div
@@ -160,7 +160,6 @@ export default function FeedPage() {
                   }}
                   className={cn(
                     "relative group overflow-hidden bg-muted border border-border/50 rounded-sm shadow-sm hover:shadow-xl transition-shadow duration-500",
-                    // Maintain asymmetrical rhythm on both mobile and desktop
                     idx % 7 === 0 ? "col-span-2 row-span-2" : "",
                     idx % 5 === 0 && idx % 7 !== 0 ? "row-span-2" : "",
                     idx % 11 === 0 ? "md:col-span-2" : ""
@@ -171,19 +170,19 @@ export default function FeedPage() {
                     alt={img.description} 
                     fill 
                     className="object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     priority={idx < 4}
                   />
                   
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   
-                  <div className="absolute bottom-4 md:bottom-6 left-4 md:left-6 right-4 md:right-6 flex justify-between items-end translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500 delay-75">
+                  <div className="absolute bottom-6 left-6 right-6 flex justify-between items-end translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500 delay-75">
                     <div className="space-y-1">
-                      <p className="text-[7px] md:text-[9px] font-bold uppercase tracking-[0.2em] text-white/60">Discovery Node</p>
-                      <h3 className="text-xs md:text-sm font-bold text-white uppercase tracking-wider">{img.id.split('-')[0]} Editorial</h3>
+                      <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/60">Discovery Node</p>
+                      <h3 className="text-sm font-bold text-white uppercase tracking-wider">{img.id.split('-')[0]} Editorial</h3>
                     </div>
                     <div className="flex gap-2">
-                       <button className="p-2.5 md:p-3 bg-white/10 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-white transition-all">
+                       <button className="p-3 bg-white/10 backdrop-blur-md rounded-full text-white hover:bg-primary hover:text-white transition-all">
                           <Heart size={14} />
                        </button>
                     </div>
@@ -193,17 +192,17 @@ export default function FeedPage() {
             </AnimatePresence>
           </div>
 
-          {/* End of Feed Statement - Scrolling terminates here (approx 2.5 viewports) */}
-          <div className="mt-32 md:mt-60 pt-24 md:pt-40 border-t border-border/30 text-center space-y-10 md:space-y-16">
-             <p className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.6em] text-muted-foreground/30">End of Discovery Wall</p>
-             <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold tracking-tighter uppercase max-w-4xl mx-auto leading-tight md:leading-[0.85]">
+          {/* End of Feed Statement */}
+          <div className="mt-32 md:mt-60 pt-40 border-t border-border/30 text-center space-y-16">
+             <p className="text-[10px] font-bold uppercase tracking-[0.6em] text-muted-foreground/30">End of Discovery Wall</p>
+             <h2 className="text-4xl md:text-7xl font-bold tracking-tighter uppercase max-w-4xl mx-auto leading-tight md:leading-[0.85]">
                 EXPLORE INFINITE <br />
                 STYLE ON THE APP.
              </h2>
-             <p className="text-lg md:text-xl text-muted-foreground font-light max-w-xl mx-auto px-4">
+             <p className="text-xl text-muted-foreground font-light max-w-xl mx-auto">
                 Our web discovery wall showcases a curated fraction of what is possible. Experience the full intelligent feed on Yoloo!.
              </p>
-             <Link href="/download" className="inline-block bg-foreground text-background px-12 md:px-16 py-4 md:py-6 font-bold text-[9px] md:text-[10px] uppercase tracking-[0.5em] hover:invert transition-all">
+             <Link href="/download" className="inline-block bg-foreground text-background px-16 py-6 font-bold text-[10px] uppercase tracking-[0.5em] hover:invert transition-all">
                 ACCESS FULL FEED
              </Link>
           </div>

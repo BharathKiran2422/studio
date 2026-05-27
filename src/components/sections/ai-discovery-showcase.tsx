@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useRef, useMemo } from 'react';
@@ -103,7 +102,7 @@ export function AIDiscoveryShowcase() {
     <section className="py-20 md:py-40 relative bg-background overflow-hidden">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-16 lg:gap-x-12 items-start">
-          <div className="col-span-12 lg:col-span-5 space-y-8 md:space-y-10 lg:sticky lg:top-40">
+          <div className="col-span-12 lg:col-span-5 space-y-10 lg:sticky lg:top-40">
             <div className="space-y-6">
               <motion.div 
                 initial={{ opacity: 0, y: 10 }}
@@ -114,26 +113,26 @@ export function AIDiscoveryShowcase() {
                 <span className="text-[10px] font-bold uppercase tracking-[0.2em]">Intelligent Discovery Demo</span>
               </motion.div>
               
-              <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold tracking-tighter leading-[1] md:leading-[0.9] uppercase break-words">
+              <h2 className="text-4xl md:text-7xl font-bold tracking-tighter leading-[0.9] uppercase">
                 SEARCH FASHION <br />
                 THE WAY YOU <br />
-                <span className="italic font-serif text-muted-foreground/60 font-light text-4xl sm:text-6xl md:text-8xl">THINK.</span>
+                <span className="italic font-serif text-muted-foreground/60 font-light text-5xl md:text-8xl">THINK.</span>
               </h2>
 
-              <p className="text-base md:text-xl text-muted-foreground font-light leading-relaxed max-w-md">
+              <p className="text-xl text-muted-foreground font-light leading-relaxed max-w-md">
                 Yoloo! understands your style intent. Search for moods, categories, or aesthetics to explore a curated world of fashion across multiple brands.
               </p>
             </div>
 
             <div className="space-y-6">
-              <p className="text-[9px] md:text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground/60">Try an Intent</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-muted-foreground/60">Try an Intent</p>
               <div className="flex flex-wrap gap-2">
                 {DISCOVERY_INTENTS.map((intent, idx) => (
                   <button
                     key={intent.label}
                     onClick={() => handleTagClick(idx)}
                     className={cn(
-                      "px-3 md:px-4 py-2 text-[9px] md:text-[10px] font-bold uppercase tracking-widest transition-all duration-700 border",
+                      "px-4 py-2 text-[10px] font-bold uppercase tracking-widest transition-all duration-700 border",
                       searchTerm.toLowerCase() === intent.label.toLowerCase() 
                         ? "bg-primary border-primary text-primary-foreground scale-105" 
                         : "bg-transparent border-border hover:border-primary/50 text-muted-foreground"
@@ -145,7 +144,7 @@ export function AIDiscoveryShowcase() {
               </div>
             </div>
 
-            <Link href="/ai-discovery" className="group inline-flex items-center gap-4 text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] text-primary border-b border-primary/20 pb-2 hover:border-primary transition-all">
+            <Link href="/ai-discovery" className="group inline-flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.3em] text-primary border-b border-primary/20 pb-2 hover:border-primary transition-all">
               Explore AI Discovery <MoveRight size={18} className="group-hover:translate-x-2 transition-transform" />
             </Link>
           </div>
@@ -155,11 +154,11 @@ export function AIDiscoveryShowcase() {
               <motion.div 
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                className="bg-card/50 backdrop-blur-xl border border-border/50 rounded-2xl p-5 md:p-10 shadow-2xl relative z-20"
+                className="bg-card/50 backdrop-blur-xl border border-border/50 rounded-2xl p-10 shadow-2xl relative z-20"
               >
                 <div className="flex items-center gap-4 border-b border-border/50 pb-6 mb-8 group">
-                  <div className="p-2 md:p-3 bg-primary/5 rounded-lg md:rounded-xl group-focus-within:bg-primary/10 transition-colors shrink-0">
-                    <Search className="text-primary" size={18} />
+                  <div className="p-3 bg-primary/5 rounded-xl group-focus-within:bg-primary/10 transition-colors shrink-0">
+                    <Search className="text-primary" size={20} />
                   </div>
                   <input 
                     ref={searchInputRef}
@@ -167,12 +166,12 @@ export function AIDiscoveryShowcase() {
                     value={searchTerm}
                     onChange={handleInputChange}
                     onFocus={() => setIsAutoPlaying(false)}
-                    className="w-full bg-transparent border-none focus:ring-0 text-lg md:text-2xl font-light placeholder:text-muted-foreground/30 text-foreground outline-none"
+                    className="w-full bg-transparent border-none focus:ring-0 text-2xl font-light placeholder:text-muted-foreground/30 text-foreground outline-none"
                     placeholder="Search your mood..."
                   />
                 </div>
 
-                <div className="relative h-[250px] sm:h-[400px] md:h-[550px] w-full mt-6 md:mt-10">
+                <div className="relative h-[400px] md:h-[550px] w-full mt-10">
                   <AnimatePresence mode="wait">
                     <motion.div 
                       key={currentCategory + searchTerm}
@@ -185,7 +184,7 @@ export function AIDiscoveryShowcase() {
                       <div className="relative h-full w-full">
                         <motion.div 
                           className={cn(
-                            "absolute rounded-lg md:rounded-xl overflow-hidden shadow-xl border border-white/5 bg-muted",
+                            "absolute rounded-xl overflow-hidden shadow-xl border border-white/5 bg-muted",
                             currentCategory === 'SNEAKERS' 
                               ? "top-0 left-0 w-full h-[60%] z-0" 
                               : "top-0 left-0 w-3/5 h-4/5 z-0 grayscale hover:grayscale-0"
@@ -208,7 +207,7 @@ export function AIDiscoveryShowcase() {
                           animate={{ x: 0, opacity: 1 }}
                           transition={{ delay: 0.2, duration: 1 }}
                           className={cn(
-                            "absolute rounded-lg md:rounded-xl overflow-hidden shadow-2xl border-2 md:border-4 border-background z-10 bg-muted",
+                            "absolute rounded-xl overflow-hidden shadow-2xl border-4 border-background z-10 bg-muted",
                             currentCategory === 'SNEAKERS' ? "bottom-0 right-0 w-[45%] h-[45%]" : "top-1/4 right-0 w-2/5 h-3/5"
                           )}
                         >
