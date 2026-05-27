@@ -219,7 +219,7 @@ export default function AdminPage() {
                   }}
                   className="px-8 py-4 border border-border/50 font-bold text-[10px] uppercase tracking-widest hover:bg-foreground hover:text-background transition-all"
                >
-                  Termiante Session
+                  Terminate Session
                </button>
             </div>
           </div>
@@ -228,11 +228,11 @@ export default function AdminPage() {
             
             {/* Sidebar: Message List */}
             <div className={cn(
-              "lg:col-span-4 bg-background h-[70vh] flex flex-col",
+              "lg:col-span-4 bg-background h-[70vh] flex flex-col border-r border-border/30",
               selectedMessage && "hidden lg:flex"
             )}>
-              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex-1 flex flex-col">
-                <div className="p-4 border-b border-border/30 bg-card/10">
+              <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full flex-1 flex flex-col overflow-hidden">
+                <div className="p-4 border-b border-border/30 bg-card/10 shrink-0">
                   <TabsList className="w-full h-12 rounded-none bg-transparent gap-4">
                     <TabsTrigger value="all" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent uppercase text-[10px] font-bold tracking-widest">All</TabsTrigger>
                     <TabsTrigger value="unread" className="flex-1 rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent uppercase text-[10px] font-bold tracking-widest">Unread</TabsTrigger>
@@ -240,7 +240,7 @@ export default function AdminPage() {
                   </TabsList>
                 </div>
 
-                <div className="flex-1 overflow-y-auto custom-scrollbar">
+                <div className="flex-1 overflow-y-auto custom-scrollbar bg-card/5">
                   {loading ? (
                     <div className="p-12 text-center text-[10px] font-bold uppercase tracking-widest text-muted-foreground animate-pulse">Loading Logs...</div>
                   ) : filteredMessages.length === 0 ? (
@@ -287,7 +287,7 @@ export default function AdminPage() {
 
             {/* Content: Message Detail */}
             <div className={cn(
-              "lg:col-span-8 bg-card/20 backdrop-blur-sm h-[70vh] relative",
+              "lg:col-span-8 bg-card/20 backdrop-blur-sm h-[70vh] flex flex-col relative overflow-hidden",
               !selectedMessage && "hidden lg:flex items-center justify-center bg-background"
             )}>
               <AnimatePresence mode="wait">
@@ -297,10 +297,10 @@ export default function AdminPage() {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
-                    className="flex flex-col h-full"
+                    className="flex flex-col h-full overflow-hidden"
                   >
                     {/* Detail Header */}
-                    <div className="p-8 md:p-12 border-b border-border/30 bg-background/50">
+                    <div className="p-8 md:p-12 border-b border-border/30 bg-background/50 shrink-0">
                         <div className="flex items-center gap-6 mb-8">
                             <button className="lg:hidden p-3 border border-border/50" onClick={() => setSelectedMessage(null)}>
                                 <ArrowLeft size={16} />
@@ -327,7 +327,7 @@ export default function AdminPage() {
                                   title="Delete Log"
                                 >
                                   <Trash2 size={18} />
-                               </button>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -343,7 +343,7 @@ export default function AdminPage() {
                     </div>
 
                     {/* Mobile Actions Footer */}
-                    <div className="md:hidden p-6 border-t border-border/30 bg-background flex gap-4">
+                    <div className="md:hidden p-6 border-t border-border/30 bg-background flex gap-4 shrink-0">
                         <button 
                           onClick={() => handleToggleStatus(selectedMessage.id)}
                           className="flex-1 py-4 border border-border/50 font-bold text-[10px] uppercase tracking-widest"
