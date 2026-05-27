@@ -102,7 +102,7 @@ export function AIDiscoveryShowcase() {
   return (
     <section className="py-20 md:py-40 relative bg-background overflow-hidden">
       <div className="container mx-auto px-6">
-        <div className="editorial-grid gap-y-12 md:gap-y-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-16 lg:gap-x-12 items-start">
           <div className="col-span-12 lg:col-span-5 space-y-8 md:space-y-10 lg:sticky lg:top-40">
             <div className="space-y-6">
               <motion.div 
@@ -139,16 +139,7 @@ export function AIDiscoveryShowcase() {
                         : "bg-transparent border-border hover:border-primary/50 text-muted-foreground"
                     )}
                   >
-                    <AnimatePresence mode="wait">
-                       <motion.span
-                        key={idx === activeIndex && isAutoPlaying ? 'active' : 'idle'}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                       >
-                        {intent.label}
-                       </motion.span>
-                    </AnimatePresence>
+                    {intent.label}
                   </button>
                 ))}
               </div>
@@ -159,7 +150,7 @@ export function AIDiscoveryShowcase() {
             </Link>
           </div>
 
-          <div className="col-span-12 lg:col-span-7 relative mt-8 md:mt-0">
+          <div className="col-span-12 lg:col-span-7 relative">
             <div className="relative space-y-12">
               <motion.div 
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -181,7 +172,7 @@ export function AIDiscoveryShowcase() {
                   />
                 </div>
 
-                <div className="relative h-[300px] sm:h-[400px] md:h-[550px] w-full mt-6 md:mt-10">
+                <div className="relative h-[250px] sm:h-[400px] md:h-[550px] w-full mt-6 md:mt-10">
                   <AnimatePresence mode="wait">
                     <motion.div 
                       key={currentCategory + searchTerm}
@@ -194,14 +185,21 @@ export function AIDiscoveryShowcase() {
                       <div className="relative h-full w-full">
                         <motion.div 
                           className={cn(
-                            "absolute rounded-lg md:rounded-xl overflow-hidden shadow-xl border border-white/5",
+                            "absolute rounded-lg md:rounded-xl overflow-hidden shadow-xl border border-white/5 bg-muted",
                             currentCategory === 'SNEAKERS' 
                               ? "top-0 left-0 w-full h-[60%] z-0" 
                               : "top-0 left-0 w-3/5 h-4/5 z-0 grayscale hover:grayscale-0"
                           )}
                         >
                           {displayImages[0] && (
-                            <Image src={displayImages[0].imageUrl} alt="Discovery 1" fill className="object-cover" sizes="(max-width: 768px) 60vw, 40vw" />
+                            <Image 
+                              src={displayImages[0].imageUrl} 
+                              alt="Discovery 1" 
+                              fill 
+                              className="object-cover animate-in fade-in duration-700" 
+                              sizes="(max-width: 768px) 60vw, 40vw"
+                              priority
+                            />
                           )}
                         </motion.div>
 
@@ -210,12 +208,18 @@ export function AIDiscoveryShowcase() {
                           animate={{ x: 0, opacity: 1 }}
                           transition={{ delay: 0.2, duration: 1 }}
                           className={cn(
-                            "absolute rounded-lg md:rounded-xl overflow-hidden shadow-2xl border-2 md:border-4 border-background z-10",
+                            "absolute rounded-lg md:rounded-xl overflow-hidden shadow-2xl border-2 md:border-4 border-background z-10 bg-muted",
                             currentCategory === 'SNEAKERS' ? "bottom-0 right-0 w-[45%] h-[45%]" : "top-1/4 right-0 w-2/5 h-3/5"
                           )}
                         >
                           {displayImages[1] && (
-                            <Image src={displayImages[1].imageUrl} alt="Discovery 2" fill className="object-cover" sizes="(max-width: 768px) 45vw, 30vw" />
+                            <Image 
+                              src={displayImages[1].imageUrl} 
+                              alt="Discovery 2" 
+                              fill 
+                              className="object-cover animate-in fade-in duration-700" 
+                              sizes="(max-width: 768px) 45vw, 30vw"
+                            />
                           )}
                         </motion.div>
 
@@ -224,12 +228,18 @@ export function AIDiscoveryShowcase() {
                           animate={{ y: 0, opacity: 1 }}
                           transition={{ delay: 0.4, duration: 1 }}
                           className={cn(
-                            "absolute rounded-xl overflow-hidden shadow-2xl border-4 border-background z-20 hidden sm:block",
+                            "absolute rounded-xl overflow-hidden shadow-2xl border-4 border-background z-20 hidden sm:block bg-muted",
                             currentCategory === 'ACCESSORIES' ? "bottom-0 left-0 w-[40%] h-[50%]" : "bottom-0 left-[10%] w-1/3 h-2/5"
                           )}
                         >
                           {displayImages[2] && (
-                            <Image src={displayImages[2].imageUrl} alt="Discovery 3" fill className="object-cover" sizes="(max-width: 768px) 33vw, 25vw" />
+                            <Image 
+                              src={displayImages[2].imageUrl} 
+                              alt="Discovery 3" 
+                              fill 
+                              className="object-cover animate-in fade-in duration-700" 
+                              sizes="(max-width: 768px) 33vw, 25vw"
+                            />
                           )}
                         </motion.div>
                       </div>

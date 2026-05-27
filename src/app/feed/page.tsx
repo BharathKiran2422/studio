@@ -144,8 +144,8 @@ export default function FeedPage() {
             </div>
           </div>
 
-          {/* Editorial Masonry Wall - Content limited for 2-3 viewports */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-8 auto-rows-[200px] sm:auto-rows-[250px] md:auto-rows-[400px]">
+          {/* Editorial Masonry Wall - Optimized for Asymmetrical Mobile Layout */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-8 auto-rows-[160px] sm:auto-rows-[250px] md:auto-rows-[400px]">
             <AnimatePresence mode="popLayout">
               {filteredImages.map((img, idx) => (
                 <motion.div
@@ -160,9 +160,11 @@ export default function FeedPage() {
                     ease: [0.16, 1, 0.3, 1] 
                   }}
                   className={cn(
-                    "relative group overflow-hidden bg-card border border-border/50",
-                    (idx % 7 === 0) ? "sm:col-span-2 sm:row-span-2" : "",
-                    (idx % 5 === 0 && idx % 7 !== 0) ? "sm:row-span-2" : ""
+                    "relative group overflow-hidden bg-muted border border-border/50 rounded-sm",
+                    // Dynamic spans for asymmetrical rhythm on both mobile and desktop
+                    idx % 7 === 0 ? "col-span-2 row-span-2" : "",
+                    idx % 5 === 0 && idx % 7 !== 0 ? "row-span-2" : "",
+                    idx % 11 === 0 ? "md:col-span-2" : ""
                   )}
                 >
                   <Image 
@@ -170,7 +172,8 @@ export default function FeedPage() {
                     alt={img.description} 
                     fill 
                     className="object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    priority={idx < 4}
                   />
                   
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
