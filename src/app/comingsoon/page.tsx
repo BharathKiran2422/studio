@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { PageTransitionWrapper } from '@/components/page-transition-wrapper';
 import Image from 'next/image';
+import { cn } from '@/lib/utils';
 
 /* ─────────────────────────────────────────────────────────────
    Floating Background Motion
@@ -218,7 +219,17 @@ export default function ComingSoonPage() {
 
             <motion.div animate={{ y: [0, -15, 0], rotate: [0, 1.2, 0] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }} className="relative z-10 w-full flex justify-center">
               <div className="absolute inset-0 rounded-full blur-[100px] scale-75 pointer-events-none" style={{ background: 'radial-gradient(circle, rgba(99,102,241,.3), transparent 70%)' }} />
-              <Image src="/app_download.png" alt="Yoloo Discovery App" width={1200} height={1200} priority className="relative w-full max-w-[280px] sm:max-w-[420px] lg:max-w-[620px] xl:max-w-[760px] object-contain drop-shadow-[0_35px_60px_rgba(0,0,0,0.3)]" />
+              <Image 
+                src="/app_download.png" 
+                alt="Yoloo Discovery App" 
+                width={1200} 
+                height={1200} 
+                priority 
+                loading="eager"
+                sizes="(max-width: 768px) 280px, (max-width: 1024px) 420px, 620px"
+                className="relative w-full max-w-[280px] sm:max-w-[420px] lg:max-w-[620px] xl:max-w-[760px] object-contain drop-shadow-[0_35px_60px_rgba(0,0,0,0.3)] opacity-0 transition-opacity duration-700"
+                onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
+              />
             </motion.div>
 
             <motion.div animate={{ y: [0, -10, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }} className="hidden md:flex absolute top-[18%] left-[0%] z-20">

@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -49,16 +48,18 @@ export default function MenPage() {
             initial={{ opacity: 0, scale: 1.05 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1.5 }}
-            className="absolute right-0 top-0 w-full md:w-3/5 h-full z-0"
+            className="absolute right-0 top-0 w-full md:w-3/5 h-full z-0 bg-muted/20"
           >
             {heroImage && (
               <Image
                 src={heroImage.imageUrl}
                 alt="Men's Collection"
                 fill
-                className="object-cover grayscale"
+                className="object-cover grayscale opacity-0 transition-opacity duration-700"
                 priority
+                loading="eager"
                 sizes="(max-width: 768px) 100vw, 60vw"
+                onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
               />
             )}
             {/* Theme-adaptive mask */}
@@ -114,29 +115,31 @@ export default function MenPage() {
             </motion.div>
             
             <div className="md:col-span-7 relative">
-              <div className="relative aspect-[4/5] w-full max-w-2xl ml-auto group overflow-hidden border border-border/50 bg-muted">
+              <div className="relative aspect-[4/5] w-full max-w-2xl ml-auto group overflow-hidden border border-border/50 bg-muted/20">
                 {featureImage1 && (
                   <Image
                     src={featureImage1.imageUrl}
                     alt={featureImage1.description}
                     fill
-                    className="object-cover transition-transform duration-1000 group-hover:scale-105"
+                    className="object-cover transition-transform duration-1000 group-hover:scale-105 opacity-0"
                     sizes="(max-width: 768px) 100vw, 50vw"
+                    onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
                   />
                 )}
               </div>
               <motion.div 
                  whileInView={{ x: [-40, 0], opacity: [0, 1] }}
                  viewport={{ once: true }}
-                 className="absolute -bottom-16 -left-16 hidden lg:block w-80 aspect-[3/4] shadow-2xl z-10 border-[12px] border-background bg-muted"
+                 className="absolute -bottom-16 -left-16 hidden lg:block w-80 aspect-[3/4] shadow-2xl z-10 border-[12px] border-background bg-muted/20"
               >
                 {featureImage2 && (
                   <Image
                     src={featureImage2.imageUrl}
                     alt={featureImage2.description}
                     fill
-                    className="object-cover grayscale"
+                    className="object-cover grayscale opacity-0 transition-opacity duration-700"
                     sizes="320px"
+                    onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
                   />
                 )}
               </motion.div>

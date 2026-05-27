@@ -1,9 +1,7 @@
-
 import Image from 'next/image';
 import type { Product } from '@/lib/products';
 import { Card } from '@/components/ui/card';
 import Link from 'next/link';
-import { IndianRupee } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 type ProductCardProps = {
@@ -15,23 +13,21 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <Link href="/download">
-      <Card className="group overflow-hidden rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 w-full h-full">
+      <Card className="group overflow-hidden rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 w-full h-full bg-muted/20">
         {image && (
           <div className="relative aspect-[3/4] w-full overflow-hidden">
             <Image
               src={image.imageUrl}
               alt={product.name}
               fill
-              className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
+              className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-110 opacity-0 transition-opacity"
+              sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
               data-ai-hint={image.imageHint}
+              onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             <div className="absolute bottom-0 left-0 p-4 w-full translate-y-4 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
                 <h3 className="text-white font-bold text-lg drop-shadow-md">{product.name}</h3>
-                {/*<p className="text-white/90 text-sm drop-shadow-sm flex items-center">
-                  <IndianRupee className="h-3.5 w-3.5 mr-0.5" />
-                  {product.price}
-                </p>*/}
             </div>
           </div>
         )}
