@@ -167,7 +167,7 @@ export function AIDiscoveryShowcase() {
               >
                 <div className="flex items-center gap-4 border-b border-border/50 pb-6 mb-8 group">
                   <div className="p-2 md:p-3 bg-primary/5 rounded-lg md:rounded-xl group-focus-within:bg-primary/10 transition-colors shrink-0">
-                    <Search className="text-primary" size={18} md:size={20} />
+                    <Search className="text-primary md:w-5 md:h-5" size={18} />
                   </div>
                   <input 
                     ref={searchInputRef}
