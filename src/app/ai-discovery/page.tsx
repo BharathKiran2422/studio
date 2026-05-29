@@ -7,9 +7,9 @@ import Link from 'next/link';
 
 const showcaseSections = [
   { icon: Search, title: "Search Through Mood", desc: "Discover fashion the way you think — using emotional and aesthetic intent instead of static keywords." },
-  { icon: BrainCircuit, title: "Intelligent style Suggestions", desc: "Experience discovery that adapts to your unique fashion language and evolving personal tastes." },
+  { icon: BrainCircuit, title: "Intelligent style Exploration", desc: "Experience discovery that adapts to your unique fashion language and evolving personal tastes." },
   { icon: Eye, title: "Fashion Intent Exploration", desc: "Explore styles based on specific life moments, from 'rooftop dinner fits' to 'clean streetwear' vibes." },
-  { icon: Target, title: "Style Understanding", desc: "UI simulations that interpret high-fashion concepts into personalized discovery journeys." },
+  { icon: Target, title: "Style Understanding", desc: "UI simulations that interpret high-fashion concepts into curated discovery journeys." },
 ];
 
 export default function AIDiscoveryPage() {
@@ -63,7 +63,7 @@ export default function AIDiscoveryPage() {
             {/* AI Note Banner */}
             <div className="p-12 md:p-24 bg-primary text-primary-foreground text-center space-y-10 relative overflow-hidden">
                 <div className="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('/grid-pattern.svg')] bg-repeat" />
-                <h2 className="text-3xl md:text-5xl font-bold tracking-tight uppercase z-10 relative">Personalized Discovery That Evolves With You</h2>
+                <h2 className="text-3xl md:text-5xl font-bold tracking-tight uppercase z-10 relative">Smarter Discovery That Evolves With You</h2>
                 <p className="text-sm uppercase tracking-[0.4em] font-bold opacity-60 z-10 relative">Note: This page visually demonstrates conceptual app interactions only.</p>
                 <Link href="/download" className="relative z-10 inline-block bg-background text-foreground px-12 py-5 font-bold uppercase tracking-widest text-[10px] hover:invert transition-all">
                     EXPERIENCE ON THE APP

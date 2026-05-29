@@ -35,7 +35,7 @@ export default function Home() {
       {/* Discovery Rhythm Section */}
       <section className="py-40 bg-card/30">
         <div className="container mx-auto px-4 text-center">
-            <h2 className="text-xs font-bold uppercase tracking-[0.6em] text-primary mb-6">Personalized Discovery</h2>
+            <h2 className="text-xs font-bold uppercase tracking-[0.6em] text-primary mb-6">Curated Discovery</h2>
             <h3 className="text-4xl md:text-7xl font-bold tracking-tighter mb-8 uppercase">Fashion Exploration, <br /> Not Endless Scrolling.</h3>
             <div className="max-w-3xl mx-auto space-y-6">
                 <p className="text-xl md:text-2xl font-light tracking-wide leading-relaxed text-muted-foreground">

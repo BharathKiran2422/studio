@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
                     <div className="space-y-4">
                         <h1 className="text-4xl md:text-6xl font-bold text-foreground uppercase tracking-tighter">Privacy Designed for a Better Discovery Experience</h1>
                         <p className="text-xl text-muted-foreground font-light leading-relaxed">
-                            Yoloo! values user privacy and uses browsing interactions and discovery patterns responsibly to improve personalized fashion recommendations and user experience.
+                            Yoloo! values user privacy and uses browsing interactions and discovery patterns responsibly to improve curated fashion discovery and user experience.
                         </p>
                     </div>
 
@@ -31,9 +31,9 @@ export default function PrivacyPolicyPage() {
                     </div>
                     
                     <div className="space-y-6">
-                        <h2 className="text-2xl font-bold text-foreground uppercase tracking-widest text-sm">2. Personalized Exploration</h2>
+                        <h2 className="text-2xl font-bold text-foreground uppercase tracking-widest text-sm">2. Smart Exploration</h2>
                         <ul className="list-none space-y-4 text-muted-foreground">
-                            <li className="flex gap-4"><div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 shrink-0"/> To personalize your fashion discovery journey.</li>
+                            <li className="flex gap-4"><div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 shrink-0"/> To enhance your fashion discovery journey.</li>
                             <li className="flex gap-4"><div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 shrink-0"/> To communicate about new curated brand spotlights.</li>
                             <li className="flex gap-4"><div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 shrink-0"/> To improve our intelligent style-understanding models.</li>
                         </ul>

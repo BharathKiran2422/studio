@@ -10,7 +10,7 @@ While this website beautifully displays our products and story, all purchases an
 - **Product & Category Galleries**: Browse our curated collections for Men, Women, Sneakers, and Accessories.
 - **AI-Powered Assistance**:
     - **Size Recommendation**: An AI flow to help users find the perfect fit.
-    - **Style Suggestions**: Personalized style advice based on user inputs.
+    - **Style Suggestions**: Curated style advice based on user inputs.
 - **Informational Pages**: Clear and accessible policies for shipping, returns, privacy, and more.
 - **Contact Form & Admin Panel**: A fully functional contact form that stores messages in Firestore, with a password-protected admin page to view and manage them.
 - **Dark Mode**: A sleek, user-toggleable dark theme.

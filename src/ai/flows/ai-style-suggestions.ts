@@ -1,7 +1,7 @@
 'use server';
 
 /**
- * @fileOverview An AI agent that provides personalized style suggestions based on user preferences and browsing history.
+ * @fileOverview An AI agent that provides curated style suggestions based on user preferences and browsing history.
  *
  * - getStyleSuggestions - A function that generates style suggestions for the user.
  * - StyleSuggestionsInput - The input type for the getStyleSuggestions function.
@@ -31,7 +31,7 @@ export type StyleSuggestionsInput = z.infer<typeof StyleSuggestionsInputSchema>;
 const StyleSuggestionsOutputSchema = z.object({
   styleSuggestions: z
     .string()
-    .describe('A list of personalized style suggestions based on the user\u0027s preferences and browsing history.'),
+    .describe('A list of curated style suggestions based on the user\u0027s preferences and browsing history.'),
   recommendedSize: z
     .string()
     .describe(
@@ -52,7 +52,7 @@ const prompt = ai.definePrompt({
   output: {schema: StyleSuggestionsOutputSchema},
   prompt: `You are a personal stylist for Yoloo!, an online fashion retailer.
 
-  Based on the user's preferences, browsing history, height, weight and usual fit, provide personalized style suggestions and a recommended clothing size.
+  Based on the user's preferences, browsing history, height, weight and usual fit, provide curated style suggestions and a recommended clothing size.
 
   Preferences: {{{preferences}}}
   Browsing History: {{{browsingHistory}}}

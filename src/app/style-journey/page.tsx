@@ -9,7 +9,7 @@ import Link from 'next/link';
 const journeyNodes = [
   { icon: Compass, title: "Inspiration", desc: "Start with an aesthetic or a life moment. Discover visual stories that define modern fashion culture." },
   { icon: Sparkles, title: "Intelligent Matching", desc: "Our platform interprets your intent, connecting your mood with brands that speak your style language." },
-  { icon: Map, title: "Personalized Exploration", desc: "Your feed evolves with your journey, showcasing emerging labels and curated hidden gems." },
+  { icon: Map, title: "Curated Exploration", desc: "Your feed evolves with your journey, showcasing emerging labels and curated hidden gems." },
   { icon: Mountain, title: "Discovery Peak", desc: "Confident, inspired, and connected to the brands that matter to your unique fashion identity." },
 ];
 

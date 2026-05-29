@@ -147,7 +147,7 @@ export default function ComingSoonPage() {
               className="mt-4 leading-[0.88] font-black text-4xl sm:text-5xl md:text-7xl xl:text-8xl tracking-[-0.04em] uppercase"
             >
               DISCOVER <br /> FASHION <br />
-              <span className="italic font-light text-muted-foreground/60">BEYOND THE FEED.</span>
+              <span className="italic font-light text-muted-foreground/60">LIKE NEVER BEFORE.</span>
             </motion.h1>
 
             <motion.p

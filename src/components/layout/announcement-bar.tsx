@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
-import { Sparkles, Compass, Star, Sparkle, Globe, Heart, Zap, Crown, BrainCircuit, Search } from 'lucide-react';
+import { Sparkles, Compass, Star, Sparkle, Globe, Heart, Zap, Crown, BrainCircuit, Search, ShoppingBag } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 const announcements = [
@@ -11,7 +11,8 @@ const announcements = [
     { text: "AI-Powered Fashion Discovery Experience", icon: BrainCircuit },
     { text: "Discover Emerging Brands & Modern Style Culture", icon: Crown },
     { text: "Fashion Curated Around Your Style & Mood", icon: Heart },
-    { text: "Explore Personalized Fashion Discovery", icon: Zap },
+    { text: "Scroll Through The Most Loved And Emerging Brands", icon: ShoppingBag },
+    { text: "Explore Smarter Fashion Discovery", icon: Zap },
     { text: "Modern Fashion. Curated Smarter.", icon: Sparkle },
     { text: "Discover Styles That Match Your Vibe", icon: Search },
     { text: "Explore Fashion Through Mood & Aesthetic", icon: Globe }

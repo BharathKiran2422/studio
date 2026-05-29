@@ -46,7 +46,7 @@ src/
 *   **Smart Link Redirection**: A dedicated `/download` route that detects the user's OS (iOS/Android) and redirects them to the correct store while logging the click.
 *   **AI Stylist**: Two Genkit-powered flows:
     *   *Size Recommendation*: Suggests fit based on height/weight.
-    *   *Style Suggestion*: Provides personalized fashion advice.
+    *   *Style Suggestion*: Provides curated fashion advice.
 *   **Quick Commerce Brand Display**: A specialized `BrandCarousel` and `ProductMarquee` to showcase partner brands.
 *   **Admin Inbox**: A secure area to view, read/unread, and delete messages sent via the contact form.
 *   **Visitor Analytics**: A real-time visitor counter using Firestore `onSnapshot`.

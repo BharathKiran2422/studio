@@ -20,7 +20,7 @@ const steps = [
   { 
     icon: Compass, 
     title: "3. RECOMMEND", 
-    desc: "Receive personalized discovery suggestions powered by intelligent fashion understanding and your interests." 
+    desc: "Receive curated discovery suggestions powered by intelligent fashion understanding and your interests." 
   },
   { 
     icon: ExternalLink, 
@@ -80,7 +80,7 @@ export default function HowItWorksPage() {
                 <h2 className="text-3xl sm:text-4xl md:text-7xl font-bold tracking-tighter uppercase leading-tight">Ready to explore?</h2>
                 <p className="text-base md:text-xl text-muted-foreground uppercase tracking-widest font-bold opacity-40">Your Style Discovery Journey Starts Here</p>
                 <Link href="/feed" className="inline-block w-full sm:w-auto">
-                    <button className="w-full sm:w-auto bg-primary text-primary-foreground px-12 md:px-16 py-5 md:py-6 font-bold text-[10px] md:text-xs uppercase tracking-[0.5em] hover:invert transition-all">
+                    <button className="w-full sm:w-auto bg-primary text-primary-foreground px-12 md:px-16 py-5 md:px-16 font-bold text-[10px] md:text-xs uppercase tracking-[0.5em] hover:invert transition-all">
                         START DISCOVERY
                     </button>
                 </Link>

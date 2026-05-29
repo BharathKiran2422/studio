@@ -44,7 +44,7 @@ export default function AboutPage() {
                                     Yoloo! is a modern fashion discovery platform built to simplify how people explore brands, styles, and fashion culture online.
                                 </p>
                                 <p className="text-base md:text-lg text-muted-foreground/80 leading-relaxed max-w-2xl">
-                                    Instead of overwhelming users with repetitive feeds and crowded marketplaces, Yoloo! creates a curated experience where users can discover products from multiple fashion brands in one seamless journey. By combining intelligent recommendations and personalized exploration, we help users explore fashion that feels personal, modern, and inspiring.
+                                    Instead of overwhelming users with repetitive feeds and crowded marketplaces, Yoloo! creates a curated experience where users can discover products from multiple fashion brands in one seamless journey. By combining intelligent recommendations and curated exploration, we help users explore fashion that feels personal, modern, and inspiring.
                                 </p>
                                 <p className="text-base md:text-lg font-bold text-primary uppercase tracking-widest border-l-4 border-primary pl-6">
                                     Find it here. Buy directly from the brand.

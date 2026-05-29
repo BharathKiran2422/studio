@@ -35,7 +35,7 @@ export function Footer() {
                 The Future of <br /> Fashion Discovery.
               </h3>
               <p className="text-sm text-muted-foreground font-medium leading-relaxed max-w-md uppercase tracking-widest opacity-60">
-                Explore curated styles, emerging brands, and personalized fashion discovery experiences through Yoloo!. We simplify exploration by connecting modern style culture across one intelligent platform.
+                Explore curated styles, emerging brands, and curated fashion discovery experiences through Yoloo!. We simplify exploration by connecting modern style culture across one intelligent platform.
               </p>
             </div>
             <div className="flex gap-8 items-center">
