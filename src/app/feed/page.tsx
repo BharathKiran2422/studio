@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
@@ -159,22 +160,27 @@ export default function FeedPage() {
                     ease: [0.16, 1, 0.3, 1] 
                   }}
                   className={cn(
-                    "relative group overflow-hidden bg-muted/20 border border-border/50 rounded-sm shadow-sm hover:shadow-xl transition-shadow duration-500",
+                    "relative group overflow-hidden bg-muted/10 border border-border/50 rounded-sm shadow-sm hover:shadow-xl transition-shadow duration-500",
                     idx % 7 === 0 ? "col-span-2 row-span-2" : "",
                     idx % 5 === 0 && idx % 7 !== 0 ? "row-span-2" : "",
                     idx % 11 === 0 ? "md:col-span-2" : ""
                   )}
                 >
-                  <Image 
-                    src={img.imageUrl} 
-                    alt={img.description} 
-                    fill 
-                    className="object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0 opacity-0"
-                    sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                    priority={idx < 6}
-                    loading={idx < 6 ? "eager" : "lazy"}
-                    onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
-                  />
+                  <div className="absolute inset-0 bg-muted/10 animate-pulse">
+                    <Image 
+                      src={img.imageUrl} 
+                      alt={img.description} 
+                      fill 
+                      className="object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0 opacity-0"
+                      sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                      priority={idx < 6}
+                      loading={idx < 6 ? "eager" : "lazy"}
+                      onLoad={(e) => {
+                        e.currentTarget.classList.remove('opacity-0');
+                        e.currentTarget.parentElement?.classList.remove('animate-pulse');
+                      }}
+                    />
+                  </div>
                   
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                   

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useRef, useMemo } from 'react';
@@ -184,23 +185,28 @@ export function AIDiscoveryShowcase() {
                       <div className="relative h-full w-full">
                         <motion.div 
                           className={cn(
-                            "absolute rounded-xl overflow-hidden shadow-xl border border-white/5 bg-muted/20",
+                            "absolute rounded-xl overflow-hidden shadow-xl border border-white/5 bg-muted/10",
                             currentCategory === 'SNEAKERS' 
                               ? "top-0 left-0 w-full h-[60%] z-0" 
                               : "top-0 left-0 w-3/5 h-4/5 z-0 grayscale hover:grayscale-0"
                           )}
                         >
                           {displayImages[0] && (
-                            <Image 
-                              src={displayImages[0].imageUrl} 
-                              alt="Discovery 1" 
-                              fill 
-                              priority
-                              loading="eager"
-                              className="object-cover opacity-0 transition-opacity duration-700" 
-                              sizes="(max-width: 768px) 60vw, 40vw"
-                              onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
-                            />
+                            <div className="absolute inset-0 bg-muted/10 animate-pulse">
+                              <Image 
+                                src={displayImages[0].imageUrl} 
+                                alt="Discovery 1" 
+                                fill 
+                                priority
+                                loading="eager"
+                                className="object-cover opacity-0 transition-opacity duration-700" 
+                                sizes="(max-width: 768px) 60vw, 40vw"
+                                onLoad={(e) => {
+                                  e.currentTarget.classList.remove('opacity-0');
+                                  e.currentTarget.parentElement?.classList.remove('animate-pulse');
+                                }}
+                              />
+                            </div>
                           )}
                         </motion.div>
 
@@ -209,21 +215,24 @@ export function AIDiscoveryShowcase() {
                           animate={{ x: 0, opacity: 1 }}
                           transition={{ delay: 0.2, duration: 1 }}
                           className={cn(
-                            "absolute rounded-xl overflow-hidden shadow-2xl border-4 border-background z-10 bg-muted/20",
+                            "absolute rounded-xl overflow-hidden shadow-2xl border-4 border-background z-10 bg-muted/10",
                             currentCategory === 'SNEAKERS' ? "bottom-0 right-0 w-[45%] h-[45%]" : "top-1/4 right-0 w-2/5 h-3/5"
                           )}
                         >
                           {displayImages[1] && (
-                            <Image 
-                              src={displayImages[1].imageUrl} 
-                              alt="Discovery 2" 
-                              fill 
-                              priority
-                              loading="eager"
-                              className="object-cover opacity-0 transition-opacity duration-700" 
-                              sizes="(max-width: 768px) 45vw, 30vw"
-                              onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
-                            />
+                            <div className="absolute inset-0 bg-muted/10 animate-pulse">
+                              <Image 
+                                src={displayImages[1].imageUrl} 
+                                alt="Discovery 2" 
+                                fill 
+                                className="object-cover opacity-0 transition-opacity duration-700" 
+                                sizes="(max-width: 768px) 45vw, 30vw"
+                                onLoad={(e) => {
+                                  e.currentTarget.classList.remove('opacity-0');
+                                  e.currentTarget.parentElement?.classList.remove('animate-pulse');
+                                }}
+                              />
+                            </div>
                           )}
                         </motion.div>
 
@@ -232,21 +241,24 @@ export function AIDiscoveryShowcase() {
                           animate={{ y: 0, opacity: 1 }}
                           transition={{ delay: 0.4, duration: 1 }}
                           className={cn(
-                            "absolute rounded-xl overflow-hidden shadow-2xl border-4 border-background z-20 hidden sm:block bg-muted/20",
+                            "absolute rounded-xl overflow-hidden shadow-2xl border-4 border-background z-20 hidden sm:block bg-muted/10",
                             currentCategory === 'ACCESSORIES' ? "bottom-0 left-0 w-[40%] h-[50%]" : "bottom-0 left-[10%] w-1/3 h-2/5"
                           )}
                         >
                           {displayImages[2] && (
-                            <Image 
-                              src={displayImages[2].imageUrl} 
-                              alt="Discovery 3" 
-                              fill 
-                              priority
-                              loading="eager"
-                              className="object-cover opacity-0 transition-opacity duration-700" 
-                              sizes="(max-width: 768px) 33vw, 25vw"
-                              onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
-                            />
+                            <div className="absolute inset-0 bg-muted/10 animate-pulse">
+                              <Image 
+                                src={displayImages[2].imageUrl} 
+                                alt="Discovery 3" 
+                                fill 
+                                className="object-cover opacity-0 transition-opacity duration-700" 
+                                sizes="(max-width: 768px) 33vw, 25vw"
+                                onLoad={(e) => {
+                                  e.currentTarget.classList.remove('opacity-0');
+                                  e.currentTarget.parentElement?.classList.remove('animate-pulse');
+                                }}
+                              />
+                            </div>
                           )}
                         </motion.div>
                       </div>

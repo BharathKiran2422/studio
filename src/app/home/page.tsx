@@ -1,12 +1,21 @@
-import { HeroDiscovery } from '@/components/sections/hero-discovery';
-import { AIDiscoveryShowcase } from '@/components/sections/ai-discovery-showcase';
-import { AestheticWorlds } from '@/components/sections/aesthetic-worlds';
-import { BrandDiscoverySpotlight } from '@/components/sections/brand-discovery-spotlight';
+
 import { PageTransitionWrapper } from '@/components/page-transition-wrapper';
-import { EditorialMarquee } from '@/components/editorial-marquee';
-import { DiscoveryCta } from '@/components/sections/discovery-cta';
+import { HeroDiscovery } from '@/components/sections/hero-discovery';
 import { BrandCarousel } from '@/components/brand-carousel';
-import { ContactSection } from '@/components/sections/contact-section';
+import { AIDiscoveryShowcase } from '@/components/sections/ai-discovery-showcase';
+import { EditorialMarquee } from '@/components/editorial-marquee';
+import { AestheticWorlds } from '@/components/sections/aesthetic-worlds';
+import dynamic from 'next/dynamic';
+
+const BrandDiscoverySpotlight = dynamic(() => import('@/components/sections/brand-discovery-spotlight').then(m => m.BrandDiscoverySpotlight), {
+  loading: () => <div className="h-96 w-full animate-pulse bg-muted/10" />
+});
+const DiscoveryCta = dynamic(() => import('@/components/sections/discovery-cta').then(m => m.DiscoveryCta), {
+  loading: () => <div className="h-96 w-full animate-pulse bg-muted/10" />
+});
+const ContactSection = dynamic(() => import('@/components/sections/contact-section').then(m => m.ContactSection), {
+  loading: () => <div className="h-96 w-full animate-pulse bg-muted/10" />
+});
 
 export default function Home() {
   return (
@@ -62,7 +71,7 @@ export default function Home() {
         />
       </div>
 
-      {/* Multi-Brand Experience Section (Implicit in discovery-cta) */}
+      {/* Multi-Brand Experience Section */}
       <DiscoveryCta />
 
       {/* Contact & Inquiry */}

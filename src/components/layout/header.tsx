@@ -52,7 +52,7 @@ export function Header() {
           {/* Center: Logo */}
           <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2">
             <Link href="/home">
-              <Logo className="h-6 w-16 sm:h-8 sm:w-20 md:h-10 md:w-28 hover:scale-105 transition-transform" />
+              <Logo className="h-8 w-20 sm:h-10 sm:w-24 md:h-12 md:w-32 hover:scale-105 transition-transform" />
             </Link>
           </div>
 

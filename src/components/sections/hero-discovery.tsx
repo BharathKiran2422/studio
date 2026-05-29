@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -6,7 +7,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight } from 'lucide-react';
-import { cn } from '@/lib/utils';
 
 export function HeroDiscovery() {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-slide-1');
@@ -69,19 +69,24 @@ export function HeroDiscovery() {
           initial={{ opacity: 0, scale: 1.1 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 2 }}
-          className="col-span-12 md:col-span-6 relative h-[50vh] md:h-[80vh] mt-12 md:mt-0 bg-muted/20"
+          className="col-span-12 md:col-span-6 relative h-[50vh] md:h-[80vh] mt-12 md:mt-0 bg-muted/20 overflow-hidden"
         >
           {heroImage && (
-            <Image 
-              src={heroImage.imageUrl} 
-              alt={heroImage.description} 
-              fill 
-              priority
-              loading="eager"
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover grayscale hover:grayscale-0 transition-all duration-1000 animate-slow-pan opacity-0"
-              onLoad={(e) => e.currentTarget.classList.remove('opacity-0')}
-            />
+            <div className="absolute inset-0 bg-muted/10 animate-pulse">
+              <Image 
+                src={heroImage.imageUrl} 
+                alt={heroImage.description} 
+                fill 
+                priority
+                loading="eager"
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover grayscale hover:grayscale-0 transition-all duration-1000 animate-slow-pan opacity-0"
+                onLoad={(e) => {
+                  e.currentTarget.classList.remove('opacity-0');
+                  e.currentTarget.parentElement?.classList.remove('animate-pulse');
+                }}
+              />
+            </div>
           )}
           {/* Ornamental Text */}
           <div className="absolute -bottom-12 -right-12 hidden lg:block text-foreground/5 select-none pointer-events-none">
