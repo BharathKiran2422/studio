@@ -1,4 +1,3 @@
-
 'use client';
 
 import { ContactForm } from "@/components/contact-form";
@@ -9,8 +8,8 @@ export function ContactSection() {
         {
             icon: Mail,
             label: "Email",
-            value: "support@yoloo.co.in",
-            href: "mailto:support@yoloo.co.in",
+            value: "hello@brandsyoloo.co.in",
+            href: "mailto:hello@brandsyoloo.co.in",
         },
         {
             icon: Phone,
